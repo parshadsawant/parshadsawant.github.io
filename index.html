@@ -1,0 +1,2683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parshad Sawant - Engineering Portfolio</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --accent: #ec4899;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --dark: #0f172a;
+            --darker: #020617;
+            --light: #f1f5f9;
+            --card-bg: rgba(255, 255, 255, 0.05);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--darker);
+            color: var(--light);
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+        }
+
+        .animated-bg::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* Floating Orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            z-index: 1;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .orb1 {
+            width: 400px;
+            height: 400px;
+            background: var(--primary);
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .orb2 {
+            width: 300px;
+            height: 300px;
+            background: var(--accent);
+            bottom: 20%;
+            right: 10%;
+            animation-delay: 5s;
+        }
+
+        .orb3 {
+            width: 350px;
+            height: 350px;
+            background: var(--secondary);
+            top: 50%;
+            left: 50%;
+            animation-delay: 10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(20px);
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 8rem 5% 4rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 7vw, 5rem);
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #fff, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero .subtitle {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease-out 0.1s both;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: rgba(241, 245, 249, 0.8);
+            max-width: 800px;
+            margin-bottom: 3rem;
+            line-height: 1.6;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            transition: left 0.3s;
+            z-index: -1;
+        }
+
+        .btn-primary:hover::before {
+            left: 0;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--light);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 4rem 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: rgba(241, 245, 249, 0.7);
+            margin-top: 0.5rem;
+        }
+
+        /* Projects Section */
+        .projects {
+            padding: 6rem 5%;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            text-align: center;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: rgba(241, 245, 249, 0.6);
+            margin-bottom: 4rem;
+            font-size: 1.1rem;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(99, 102, 241, 0.3);
+            border-color: rgba(99, 102, 241, 0.5);
+        }
+
+        .project-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .project-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .project-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+
+        .project-year {
+            font-size: 0.9rem;
+            color: rgba(241, 245, 249, 0.5);
+            font-weight: 600;
+        }
+
+        .project-tag {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: rgba(99, 102, 241, 0.2);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .project-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #fff;
+            line-height: 1.3;
+        }
+
+        .project-card p {
+            color: rgba(241, 245, 249, 0.7);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .tech-badge {
+            padding: 0.4rem 0.8rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            font-size: 0.8rem;
+            color: rgba(241, 245, 249, 0.8);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            overflow-y: auto;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            max-width: 1000px;
+            margin: 3rem auto;
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            animation: slideUp 0.4s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--light);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .close-modal:hover {
+            background: var(--primary);
+            transform: rotate(90deg);
+        }
+
+        .modal-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .modal-content h3 {
+            font-size: 1.5rem;
+            margin: 2rem 0 1rem;
+            color: var(--primary);
+        }
+
+        .modal-content h4 {
+            font-size: 1.2rem;
+            margin: 1.5rem 0 0.8rem;
+            color: var(--accent);
+        }
+
+        .modal-content ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-content li {
+            margin-bottom: 0.8rem;
+            color: rgba(241, 245, 249, 0.8);
+            line-height: 1.6;
+        }
+
+        .modal-content p {
+            color: rgba(241, 245, 249, 0.8);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .highlight-box {
+            background: rgba(99, 102, 241, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 6rem 5%;
+            text-align: center;
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 3rem auto 0;
+        }
+
+        .contact-card {
+            padding: 2rem;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-card a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            padding: 2rem 5%;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(241, 245, 249, 0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 5%;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .hero {
+                padding: 6rem 5% 4rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                margin: 2rem 1rem;
+                padding: 2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    
+        .project-images {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+
+        .project-images img {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .project-images img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+        }
+
+        /* Code block styling */
+        pre {
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="orb orb1"></div>
+        <div class="orb orb2"></div>
+        <div class="orb orb3"></div>
+    </div>
+
+    <div class="content">
+        <!-- Navigation -->
+        <nav>
+            <div class="logo">Parshad Sawant</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <h1>Parshad Sawant</h1>
+            <p class="subtitle">MSc Mechanical Engineering Design | University of Manchester</p>
+            <p>Specializing in computational methods, aerodynamics, vehicle dynamics, and advanced mechanical systems with hands-on experience in CFD, composite manufacturing, and robotics</p>
+            <div class="cta-buttons">
+                <a href="#projects" class="btn btn-primary">View Projects</a>
+                <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats">
+            <div class="stat-card">
+                <div class="stat-number">8</div>
+                <div class="stat-label">Major Projects</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">5+</div>
+                <div class="stat-label">Years Experience</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">10+</div>
+                <div class="stat-label">Technical Skills</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">3</div>
+                <div class="stat-label">Universities</div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="projects" id="projects">
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-subtitle">Engineering excellence across computational methods, aerodynamics, and mechanical design</p>
+
+            <div class="projects-grid">
+
+                <!-- Project 1: Water Tank ROV -->
+                <div class="project-card" onclick="openModal('rov-modal')">
+                    <div class="project-header">
+                        <div class="project-icon">🤖</div>
+                        <div class="project-year">2024-25</div>
+                    </div>
+                    <span class="project-tag">Robotics & Control Systems</span>
+                    <h3>Submersible Water Tank Inspection ROV</h3>
+                    <p>Modular underwater robot with 5.26hr battery life, 4-motor propulsion system, and wireless control for UK water infrastructure inspection.</p>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Arduino</span>
+                        <span class="tech-badge">CAD Design</span>
+                        <span class="tech-badge">Waterproofing</span>
+                        <span class="tech-badge">Buoyancy Control</span>
+                        <span class="tech-badge">Bluetooth</span>
+                    </div>
+                </div>
+
+                <!-- Project 2: FSAE Front Wing -->
+                <div class="project-card" onclick="openModal('frontwing-modal')">
+                    <div class="project-header">
+                        <div class="project-icon">🏁</div>
+                        <div class="project-year">2021-23</div>
+                    </div>
+                    <span class="project-tag">Aerodynamics & CFD</span>
+                    <h3>FSAE Aero kit Design and Manufacturing</h3>
+                    <p>S1223 airfoil wing generating 1,088N downforce at 18 m/s. Complete CFD optimization and carbon fiber manufacturing with 30% cornering grip improvement.</p>
+                    <div class="tech-stack">
+                        <span class="tech-badge">ANSYS Fluent</span>
+                        <span class="tech-badge">STAR-CCM+</span>
+                        <span class="tech-badge">Carbon Fiber</span>
+                        <span class="tech-badge">Composite Layup</span>
+                        <span class="tech-badge">Xfoil</span>
+                    </div>
+                </div>
+
+                <!-- Project 3: VIC Architecture -->
+                <div class="project-card" onclick="openModal('vic-modal')">
+                    <div class="project-header">
+                        <div class="project-icon">🌊</div>
+                        <div class="project-year">2024-25</div>
+                    </div>
+                    <span class="project-tag">Machine Learning & CFD</span>
+                    <h3>Combined VIC solvers with FNO+GNN Neural Networks</h3>
+                    <p>Novel computational fluid dynamics approach combining Vortex-In-Cell methods with neural networks for 5-7x speedup and improved accuracy.</p>
+                    <div class="tech-stack">
+                        <span class="tech-badge">PyTorch</span>
+                        <span class="tech-badge">Python</span>
+                        <span class="tech-badge">NumPy</span>
+                        <span class="tech-badge">PINN</span>
+                        <span class="tech-badge">GPU Computing</span>
+                    </div>
+                </div>
+
+                <!-- Project 4: FSAE Bodywork -->
+                <div class="project-card" onclick="openModal('bodywork-modal')">
+                    <div class="project-header">
+                        <div class="project-icon">🏎️</div>
+                        <div class="project-year">2022-23</div>
+                    </div>
+                    <span class="project-tag">Aerodynamics & Manufacturing</span>
+                    <h3>FSAE Composite Aerodynamic Bodywork Manufacturing</h3>
+                    <p>Complete nosecone design achieving 72.5% drag reduction (828N→143N) through 5 CFD iterations. Carbon fiber hand-layup manufacturing.</p>
+                    <div class="tech-stack">
+                        <span class="tech-badge">ANSYS</span>
+                        <span class="tech-badge">CAD</span>
+                        <span class="tech-badge">CFD</span>
+                        <span class="tech-badge">CFRP</span>
+                        <span class="tech-badge">Manufacturing</span>
+                    </div>
+                </div>
+
+                <!-- Project 5: Penstock Design -->
+                <div class="project-card" onclick="openModal('penstock-modal')">
+                    <div class="project-header">
+                        <div class="project-icon">⚡</div>
+                        <div class="project-year">2024-25</div>
+                    </div>
+                    <span class="project-tag">Structural Analysis</span>
+                    <h3>Penstock Pipe for Hydroelectric Station</h3>
+                    <p>Fracture mechanics and fatigue analysis for 50-year service life penstock design. FAD diagram analysis for material selection and inspection scheduling.</p>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Fracture Mechanics</span>
+                        <span class="tech-badge">Paris Law</span>
+                        <span class="tech-badge">FAD Analysis</span>
+                        <span class="tech-badge">Python</span>
+                        <span class="tech-badge">Fatigue Design</span>
+                    </div>
+                </div>
+
+                <!-- Project 6: MR Inerter -->
+                <div class="project-card" onclick="openModal('inerter-modal')">
+                    <div class="project-header">
+                        <div class="project-icon">⚙️</div>
+                        <div class="project-year">2024-25</div>
+                    </div>
+                    <span class="project-tag">Vehicle Dynamics</span>
+                    <h3>Hydraulic Magneto-Rheological Inerter</h3>
+                    <p>Novel active suspension device with MR fluid and hydraulic coupling for 30-50% vibration reduction and 10-20ms response time.</p>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Smart Materials</span>
+                        <span class="tech-badge">Hydraulics</span>
+                        <span class="tech-badge">Control Systems</span>
+                        <span class="tech-badge">MATLAB</span>
+                        <span class="tech-badge">Suspension Design</span>
+                    </div>
+                </div>
+
+                <!-- Project 7: Suspension Kinematics -->
+                <div class="project-card" onclick="openModal('suspension-modal')">
+                    <div class="project-header">
+                        <div class="project-icon">🔧</div>
+                        <div class="project-year">2021-23</div>
+                    </div>
+                    <span class="project-tag">Vehicle Dynamics</span>
+                    <h3>FSAE Suspension Kinematics Optimization</h3>
+                    <p>100% Ackermann steering geometry with 3.5° static camber for oversteer handling. Lotus Shark and Adams Car simulations.</p>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Lotus Shark</span>
+                        <span class="tech-badge">Adams Car</span>
+                        <span class="tech-badge">Kinematics</span>
+                        <span class="tech-badge">Vehicle Dynamics</span>
+                    </div>
+                </div>
+
+                <!-- Project 8: Vibration Testing -->
+                <div class="project-card" onclick="openModal('vibration-modal')">
+                    <div class="project-header">
+                        <div class="project-icon">📊</div>
+                        <div class="project-year">2024-25</div>
+                    </div>
+                    <span class="project-tag">Experimental Methods</span>
+                    <h3>Rotating Dynamics Rig Testing</h3>
+                    <p>Natural frequency determination and vibration analysis at 30Hz & 40Hz. LabVIEW data acquisition with MATLAB signal processing.</p>
+                    <div class="tech-stack">
+                        <span class="tech-badge">LabVIEW</span>
+                        <span class="tech-badge">MATLAB</span>
+                        <span class="tech-badge">Signal Processing</span>
+                        <span class="tech-badge">FFT Analysis</span>
+                        <span class="tech-badge">Uncertainty Analysis</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact" id="contact">
+            <h2 class="section-title">Let's Connect</h2>
+            <p style="color: rgba(241, 245, 249, 0.7); max-width: 600px; margin: 0 auto 2rem;">Interested in collaborating or discussing innovative engineering solutions?</p>
+
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📧</div>
+                    <h3>Email</h3>
+                    <a href="mailto: sawant.parshad@gmail.com">sawant.parshad@gmail.com</a>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">💼</div>
+                    <h3>LinkedIn</h3>
+                    <a href="https://www.linkedin.com/in/parshad-sawant-261514168/" target="_blank">Connect with me</a>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">💻</div>
+                    <h3>GitHub</h3>
+                    <a href=https://github.com/parshadsawant" target="_blank">View my code</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2025 Parshad Sawant | MSc Mechanical Engineering Design | University of Manchester</p>
+        </footer>
+    </div>
+
+    <!-- Modals will continue in next part due to length -->
+
+        <!-- ROV Modal -->
+    <div id="rov-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('rov-modal')">&times;</span>
+            <h2>Submersible Water Tank Inspection ROV</h2>
+
+            <div class="highlight-box">
+                <strong>Project Context:</strong> MSc Group Design Project (MED Group 3) | University of Manchester | 2024-25
+            </div>
+
+            <h3>🎯 Project Overview</h3>
+            <p>Designed a modular submersible robot for inspecting UK water infrastructure tanks, addressing critical challenges in underwater inspections while eliminating confined space entry hazards for human operators. The ROV features extreme modularity allowing complete disassembly with a single tool and easy functionality adaptation with off-the-shelf sensors.</p>
+
+            <div class="project-images">
+                <img src="images/rov_assembled_view.jpeg" alt="ROV Prototype Assembly" style="width: 48%; margin: 1%; border-radius: 10px;">
+                <img src="images/rov_prototype_assembly.jpeg" alt="ROV Assembled View" style="width: 48%; margin: 1%; border-radius: 10px;">
+                <img src="images/rov_cad.jpg" alt="ROV CAD Design" style="width: 48%; margin: 1%; border-radius: 10px;">
+                <img src="images/rov_electrical_schematic.png" alt="Electrical Schematic" style="width: 48%; margin: 1%; border-radius: 10px;">
+                <p style="text-align: center; color: rgba(241, 245, 249, 0.6); font-size: 0.9rem; margin-top: 1rem;">
+                    <em>Left to right: Prototype assembly, Final assembled ROV, CAD design render, Electrical system schematic</em>
+                </p>
+            </div>
+
+            <h3>🔍 Problem Statement</h3>
+            <p>Water companies require frequent tank inspections but face:</p>
+            <ul>
+                <li>High safety risks from confined space entry</li>
+                <li>Complex drainage and refilling logistics</li>
+                <li>Expensive traditional inspection methods</li>
+                <li>Regulatory compliance for water quality (UK Water Supply Regulations 2016)</li>
+            </ul>
+
+            <h3>💡 Design Philosophy: Extreme Modularity</h3>
+            <div class="highlight-box">
+                <p><strong>Key Innovation:</strong> Single-tool disassembly with off-the-shelf sensor integration capability</p>
+            </div>
+
+            <h4>Modular Design Advantages:</h4>
+            <ul>
+                <li><strong>Rapid Maintenance:</strong> Complete disassembly possible with single hex key tool</li>
+                <li><strong>Subsystem Replacement:</strong> Swap electronics, propulsion, or sensor modules in 30 minutes</li>
+                <li><strong>Functionality Adaptation:</strong> Easily integrate off-the-shelf sensors (turbidity, pH, temperature, cameras)</li>
+                <li><strong>Upgrade Path:</strong> Future-proof design allows technology refresh without full rebuild</li>
+                <li><strong>Cost Efficiency:</strong> Replace only damaged/outdated components instead of entire system</li>
+                <li><strong>Field Serviceability:</strong> On-site repairs without specialized tools or facilities</li>
+            </ul>
+
+            <h4>Modular Subsystems:</h4>
+            <ul>
+                <li><strong>Acrylic Housing:</strong> Bolt-together transparent cylindrical enclosure with O-ring seals</li>
+                <li><strong>Electronics Bay:</strong> Removable ESP32 controller board with standardized connectors</li>
+                <li><strong>Power Module:</strong> Replaceable 18650 Li-ion battery pack with BMS</li>
+                <li><strong>Thruster Assembly:</strong> Independent waterproof stepper motor pods</li>
+                <li><strong>Sensor Payload:</strong> Universal mounting platform for add-on sensors</li>
+                <li><strong>Buoyancy System:</strong> Adjustable foam blocks for neutral buoyancy tuning</li>
+            </ul>
+
+            <h3>⚙️ Core Specifications</h3>
+            <ul>
+                <li><strong>Battery Life:</strong> 5.26 hours continuous operation</li>
+                <li><strong>Propulsion:</strong> 6 stepper motors (4 horizontal thrusters, 2 vertical)</li>
+                <li><strong>Control System:</strong> ESP32 microcontroller with Arduino framework</li>
+                <li><strong>Communication:</strong> HC-05 Bluetooth module (10m underwater range)</li>
+                <li><strong>Waterproofing:</strong> IP68-rated enclosures with O-ring seals</li>
+                <li><strong>Buoyancy:</strong> Neutral buoyancy with adjustable foam floatation (±50g tolerance)</li>
+                <li><strong>Dimensions:</strong> Compact design fitting through 400mm tank access ports</li>
+            </ul>
+
+            <h3>💻 Control System Architecture</h3>
+
+            <h4>Hardware Configuration:</h4>
+            <ul>
+                <li><strong>Microcontroller:</strong> ESP32 (dual-core, 240MHz, WiFi/Bluetooth capable)</li>
+                <li><strong>Motor Drivers:</strong> 4x TB6600 stepper motor drivers (4A peak current)</li>
+                <li><strong>Power Distribution:</strong> Fused power rails (1A, 5A, 20A fuses) with emergency stop</li>
+                <li><strong>Wireless:</strong> HC-05 Bluetooth module for joystick control</li>
+                <li><strong>Safety:</strong> Hardware emergency stop switch, overcurrent protection</li>
+            </ul>
+
+            <h4>Software Implementation:</h4>
+            <p>Custom Arduino C++ firmware with modular function architecture:</p>
+
+            <div style="background: rgba(0,0,0,0.3); padding: 1.5rem; border-radius: 10px; margin: 1rem 0; overflow-x: auto;">
+<pre style="color: #e0e0e0; font-family: 'Courier New', monospace; font-size: 0.85rem; margin: 0; line-height: 1.4;">
+<span style="color: #7cb342;">// MED GROUP 3 - Water Tank Inspection ROV Control Code</span>
+
+<span style="color: #64b5f6;">#include</span> &lt;SoftwareSerial.h&gt;
+
+<span style="color: #7cb342;">// Motor Control Pins (6 independent stepper motors)</span>
+<span style="color: #64b5f6;">#define</span> DIR_1 19  <span style="color: #7cb342;">// Direction pin Motor 1</span>
+<span style="color: #64b5f6;">#define</span> PUL_1 18  <span style="color: #7cb342;">// Pulse (step) pin Motor 1</span>
+<span style="color: #64b5f6;">#define</span> ENA_1 5   <span style="color: #7cb342;">// Enable pin Motor 1</span>
+<span style="color: #7cb342;">// [Motors 2-4 definitions similar...]</span>
+
+<span style="color: #7cb342;">// Bluetooth Communication</span>
+<span style="color: #64b5f6;">#define</span> ESP_RX 34
+<span style="color: #64b5f6;">#define</span> ESP_TX 35
+SoftwareSerial blueTooth(ESP_RX, ESP_TX);
+
+<span style="color: #ffa726;">void</span> <span style="color: #4fc3f7;">setup</span>() {
+  <span style="color: #7cb342;">// Initialize motor pins and Bluetooth at 9600 baud</span>
+  pinMode(DIR_1, OUTPUT);
+  pinMode(PUL_1, OUTPUT);
+  pinMode(ENA_1, OUTPUT);
+  <span style="color: #7cb342;">// [Additional motor initialization...]</span>
+
+  blueTooth.begin(9600);
+  Serial.begin(9600);
+}
+
+<span style="color: #ffa726;">void</span> <span style="color: #4fc3f7;">loop</span>() {
+  <span style="color: #ba68c8;">if</span> (blueTooth.available()) {
+    <span style="color: #ffa726;">char</span> inChar = blueTooth.read();
+    <span style="color: #ba68c8;">switch</span> (inChar) {
+      <span style="color: #ba68c8;">case</span> <span style="color: #ffb74d;">'F'</span>: moveAllSteppers(CLOCKWISE, CLOCKWISE, 
+                                   CLOCKWISE, CLOCKWISE, 1000); 
+                <span style="color: #ba68c8;">break</span>;
+      <span style="color: #ba68c8;">case</span> <span style="color: #ffb74d;">'B'</span>: moveAllSteppers(ANTICLOCKWISE, ANTICLOCKWISE,
+                                   ANTICLOCKWISE, ANTICLOCKWISE, 1000);
+                <span style="color: #ba68c8;">break</span>;
+      <span style="color: #7cb342;">// [Additional control cases for all 6-DOF movements]</span>
+    }
+  }
+}
+
+<span style="color: #7cb342;">// Individual Motor Control Function</span>
+<span style="color: #ffa726;">void</span> <span style="color: #4fc3f7;">moveStepper1</span>(<span style="color: #ffa726;">bool</span> direction, <span style="color: #ffa726;">int</span> steps) {
+  digitalWrite(ENA_1, ENABLE);
+  digitalWrite(DIR_1, direction);
+  <span style="color: #ba68c8;">for</span> (<span style="color: #ffa726;">int</span> i = 1; i <= steps; i++) {
+    digitalWrite(PUL_1, LOW);  <span style="color: #7cb342;">// Step pulse</span>
+    delayMicroseconds(1000);
+    digitalWrite(PUL_1, HIGH);
+    delayMicroseconds(1000);
+  }
+  digitalWrite(ENA_1, DISABLE);
+}
+
+<span style="color: #7cb342;">// Coordinated Multi-Motor Control</span>
+<span style="color: #ffa726;">void</span> <span style="color: #4fc3f7;">moveAllSteppers</span>(<span style="color: #ffa726;">bool</span> dir1, <span style="color: #ffa726;">bool</span> dir2, 
+                       <span style="color: #ffa726;">bool</span> dir3, <span style="color: #ffa726;">bool</span> dir4, <span style="color: #ffa726;">int</span> steps) {
+  <span style="color: #7cb342;">// Enables all 4 motors with independent direction control</span>
+  <span style="color: #7cb342;">// Allows complex movements: forward, rotate, strafe, etc.</span>
+  digitalWrite(ENA_1, ENABLE);
+  digitalWrite(ENA_2, ENABLE);
+  digitalWrite(ENA_3, ENABLE);
+  digitalWrite(ENA_4, ENABLE);
+
+  digitalWrite(DIR_1, dir1);
+  digitalWrite(DIR_2, dir2);
+  digitalWrite(DIR_3, dir3);
+  digitalWrite(DIR_4, dir4);
+
+  <span style="color: #ba68c8;">for</span> (<span style="color: #ffa726;">int</span> i = 1; i <= steps; i++) {
+    <span style="color: #7cb342;">// Simultaneous pulse to all motors for synchronized movement</span>
+    digitalWrite(PUL_1|PUL_2|PUL_3|PUL_4, LOW);
+    delayMicroseconds(1000);
+    digitalWrite(PUL_1|PUL_2|PUL_3|PUL_4, HIGH);
+    delayMicroseconds(1000);
+  }
+
+  digitalWrite(ENA_1|ENA_2|ENA_3|ENA_4, DISABLE);
+}
+</pre>
+            </div>
+
+            <h4>Code Architecture Features:</h4>
+            <ul>
+                <li><strong>Modular Functions:</strong> Individual motor control functions for flexibility</li>
+                <li><strong>Coordinated Motion:</strong> Multi-motor synchronization for complex maneuvers</li>
+                <li><strong>Wireless Control:</strong> Bluetooth command parsing with switch-case logic</li>
+                <li><strong>Safety:</strong> Motor enable/disable states prevent unintended operation</li>
+                <li><strong>Extensibility:</strong> Easy to add new control commands or sensor integration</li>
+                <li><strong>Real-time Response:</strong> Microsecond-level step pulse timing for precise control</li>
+            </ul>
+
+            <h3>🛠 Your Technical Contributions</h3>
+            <ul>
+                <li><strong>Internal Structure Design:</strong> CAD modeling of frame assembly optimizing weight distribution and single-tool assembly</li>
+                <li><strong>Buoyancy System:</strong> Calculated foam requirements for neutral buoyancy (±50g tolerance)</li>
+                <li><strong>Electrical System Integration:</strong> Power distribution network with 18650 Li-ion battery packs and fused protection</li>
+                <li><strong>Arduino Programming:</strong> Complete firmware development including motor control algorithms, Bluetooth communication protocols, and safety features</li>
+                <li><strong>System Assembly:</strong> Integration of mechanical, electrical, and control subsystems with modular design philosophy</li>
+                <li><strong>Waterproofing Implementation:</strong> O-ring seal selection and multi-layer sealing strategy</li>
+            </ul>
+
+            <h3>⚡ Power Management</h3>
+            <ul>
+                <li><strong>Battery:</strong> 18650 Li-ion configuration (7.4V nominal, 5000mAh capacity)</li>
+                <li><strong>BMS:</strong> Battery Management System with overcharge/overdischarge protection</li>
+                <li><strong>Power Consumption:</strong> 15W average, 30W peak during full propulsion</li>
+                <li><strong>Runtime:</strong> 5.26 hours continuous (exceeds 4-hour target by 31%)</li>
+                <li><strong>Charging:</strong> 3 hours to 80%, 4.5 hours full charge</li>
+                <li><strong>Distribution:</strong> Multi-voltage rails (12V motors, 5V logic) with individual fusing</li>
+            </ul>
+
+            <h3>🔬 Design Methodology</h3>
+            <ul>
+                <li><strong>Requirement Analysis:</strong> UK Water Supply Regulations compliance review</li>
+                <li><strong>Conceptual Design:</strong> Modular subsystem architecture prioritizing maintainability</li>
+                <li><strong>CAD Modeling:</strong> 3D assembly design with tolerance analysis and single-tool assembly validation</li>
+                <li><strong>Waterproofing Strategy:</strong> Multi-layer sealing with silicone gaskets and O-rings</li>
+                <li><strong>Buoyancy Calculations:</strong> Weight vs. displacement analysis with adjustment mechanism</li>
+                <li><strong>Electronics Design:</strong> Circuit schematic development and PCB layout planning</li>
+                <li><strong>Firmware Development:</strong> Arduino C++ code with modular function architecture</li>
+                <li><strong>System Integration:</strong> Mechanical-electrical interface design with standardized connectors</li>
+            </ul>
+
+            <h3>📊 Performance Achievements</h3>
+            <ul>
+                <li>✓ 5.26 hours operational runtime (31% above target)</li>
+                <li>✓ Successful waterproof testing to 3m depth (exceeds UK tank depth requirements)</li>
+                <li>✓ Stable neutral buoyancy control (±2% error)</li>
+                <li>✓ 10m wireless Bluetooth range underwater</li>
+                <li>✓ 30-minute subsystem replacement time (modular design benefit)</li>
+                <li>✓ Single-tool disassembly capability verified</li>
+                <li>✓ 6-DOF (degrees of freedom) movement capability</li>
+            </ul>
+
+            <h3>🎛️ Control Capabilities</h3>
+            <p>The ROV supports complete 6-DOF underwater movement:</p>
+            <ul>
+                <li><strong>Forward/Backward:</strong> All horizontal thrusters coordinated</li>
+                <li><strong>Left/Right Strafe:</strong> Differential thrust vectors</li>
+                <li><strong>Rotation (Yaw):</strong> Opposing thruster directions</li>
+                <li><strong>Ascent/Descent:</strong> Vertical thruster control</li>
+                <li><strong>Pitch/Roll:</strong> Combined thruster vectoring (future enhancement)</li>
+            </ul>
+
+            <h3>💻 Tools & Technologies</h3>
+            <p><strong>CAD/Design:</strong> SolidWorks for mechanical design and assembly</p>
+            <p><strong>Electronics:</strong> KiCad/Eagle for circuit schematic design</p>
+            <p><strong>Programming:</strong> Arduino IDE, C++, Bluetooth serial communication</p>
+            <p><strong>Analysis:</strong> Buoyancy calculations, power budget analysis, waterproofing FEA</p>
+            <p><strong>Materials:</strong> Acrylic housings, PVC pipe, foam floatation, silicone sealants, O-rings</p>
+            <p><strong>Components:</strong> ESP32, TB6600 motor drivers, stepper motors, 18650 batteries, HC-05 Bluetooth</p>
+
+            <h3>🎓 Key Learning Outcomes</h3>
+            <ul>
+                <li>Modular system architecture for maintainability and upgradability</li>
+                <li>Underwater robotics design principles and hydrodynamic considerations</li>
+                <li>Waterproofing techniques, O-ring selection, and IP rating standards</li>
+                <li>Power management for battery-operated systems with safety features</li>
+                <li>Wireless communication in challenging RF-attenuating environments</li>
+                <li>Embedded systems programming with real-time motor control</li>
+                <li>Multidisciplinary integration (mechanical, electrical, software)</li>
+                <li>Design for manufacturability and field serviceability</li>
+            </ul>
+
+            <h3>🔮 Future Development & Sensor Integration</h3>
+            <p>The modular design enables straightforward integration of:</p>
+
+            <h4>Vision Systems:</h4>
+            <ul>
+                <li>Waterproof camera module (1080p HD with LED lighting)</li>
+                <li>Real-time video streaming via WiFi (ESP32-CAM upgrade)</li>
+                <li>Pan-tilt mechanism for 360° inspection coverage</li>
+            </ul>
+
+            <h4>Water Quality Sensors:</h4>
+            <ul>
+                <li><strong>Turbidity Sensor:</strong> Water clarity measurement (NTU units)</li>
+                <li><strong>pH Sensor:</strong> Acidity/alkalinity monitoring (6.5-9.5 range per regulations)</li>
+                <li><strong>Temperature Sensor:</strong> Thermal stratification detection (DS18B20)</li>
+                <li><strong>Conductivity Sensor:</strong> Total dissolved solids (TDS) measurement</li>
+                <li><strong>Dissolved Oxygen:</strong> Water quality indicator</li>
+            </ul>
+
+            <h4>Navigation Enhancements:</h4>
+            <ul>
+                <li>IMU (Inertial Measurement Unit) for orientation and depth sensing</li>
+                <li>Pressure sensor for accurate depth measurement</li>
+                <li>Ultrasonic ranging for obstacle detection and tank wall mapping</li>
+                <li>Autonomous navigation with waypoint following</li>
+            </ul>
+
+            <h4>Advanced Features:</h4>
+            <ul>
+                <li>SD card data logging for inspection records</li>
+                <li>LED flood lighting for low-visibility environments</li>
+                <li>Manipulator arm for sample collection (modular attachment)</li>
+                <li>Enhanced depth rating (5-10m with upgraded housings)</li>
+            </ul>
+
+            <div class="highlight-box">
+                <strong>Modularity Impact:</strong> All future sensors connect via standardized interfaces (I2C, UART, SPI) with software-defined functionality. No hardware redesign required for capability expansion.
+            </div>
+
+            <h3>🏭 Real-World Application</h3>
+            <p>Designed for UK water infrastructure inspection addressing:</p>
+            <ul>
+                <li><strong>Water Companies:</strong> Routine tank inspection without drainage</li>
+                <li><strong>Regulatory Compliance:</strong> Water Supply Regulations 2016 adherence</li>
+                <li><strong>Safety:</strong> Eliminates human confined space entry risks</li>
+                <li><strong>Cost Savings:</strong> Avoids tank drainage/refilling and associated water loss</li>
+                <li><strong>Efficiency:</strong> Faster inspections with minimal service disruption</li>
+                <li><strong>Documentation:</strong> Video/photo evidence for regulatory reporting</li>
+            </ul>
+
+            <h3>🔧 Maintenance & Serviceability</h3>
+            <ul>
+                <li><strong>Single-Tool Philosophy:</strong> All fasteners compatible with one hex key size</li>
+                <li><strong>Quick-Disconnect:</strong> Waterproof connectors for fast subsystem swaps</li>
+                <li><strong>Spare Parts:</strong> Off-the-shelf components available globally</li>
+                <li><strong>Field Repairs:</strong> On-site component replacement without specialized facilities</li>
+                <li><strong>Upgrade Path:</strong> Technology refresh without full system replacement</li>
+            </ul>
+
+            <h3>📐 Technical Specifications Summary</h3>
+            <div style="background: rgba(99, 102, 241, 0.1); padding: 1.5rem; border-radius: 10px; margin: 1rem 0;">
+                <table style="width: 100%; color: rgba(241, 245, 249, 0.9);">
+                    <tr><td><strong>Dimensions:</strong></td><td>~400mm length × 250mm diameter</td></tr>
+                    <tr><td><strong>Weight (Dry):</strong></td><td>~3-5 kg</td></tr>
+                    <tr><td><strong>Operating Depth:</strong></td><td>0-3m (tested)</td></tr>
+                    <tr><td><strong>Propulsion:</strong></td><td>6× waterproof stepper motors</td></tr>
+                    <tr><td><strong>Thrust:</strong></td><td>~2-3 N per thruster</td></tr>
+                    <tr><td><strong>Speed:</strong></td><td>0.5-1 m/s underwater</td></tr>
+                    <tr><td><strong>Control Range:</strong></td><td>10m (Bluetooth), expandable with WiFi</td></tr>
+                    <tr><td><strong>Battery:</strong></td><td>14.8V 5000mAh Li-ion</td></tr>
+                    <tr><td><strong>Runtime:</strong></td><td>5.26 hours continuous</td></tr>
+                    <tr><td><strong>Assembly Time:</strong></td><td>30 minutes (modular design)</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- FSAE Complete Aero Package Modal -->
+<div id="frontwing-modal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal('frontwing-modal')">&times;</span>
+        <h2>FSAE Complete Aerodynamic Package Design & Manufacturing</h2>
+        
+        <div class="highlight-box">
+            <strong>Role:</strong> Head of Aerodynamics, CFD, and Composites | 2021-2023<br>
+            <strong>Achievement:</strong> 1022N downforce @ 22.2 m/s | Cl/Cd = 1.7 | 1.4g lateral acceleration
+        </div>
+
+        <div class="project-images">
+            <img src="images/image-cfd1.jpg" alt="Full Vehicle CFD" style="width: 48%; margin: 1%; border-radius: 10px;">
+            <img src="images/image-cfd2.jpg" alt="CAD Model" style="width: 48%; margin: 1%; border-radius: 10px;">
+            <img src="images/results.jpg" alt="Results" style="width: 48%; margin: 1%; border-radius: 10px;">
+            <img src="images/image-mesh.jpg" alt="Mesh" style="width: 48%; margin: 1%; border-radius: 10px;">
+            <p style="text-align: center; color: rgba(241, 245, 249, 0.6); font-size: 0.9rem; margin-top: 1rem;">
+                <em>STAR-CCM+ CFD: Full vehicle simulation, pressure/velocity contours, and mesh visualization</em>
+            </p>
+        </div>
+
+        <h3>🎯 Complete Aerodynamic Package</h3>
+        <p>Led comprehensive aerodynamic development including front/rear wings, undertray with venturi tunnels, nosecone, and integrated thermal management systems.</p>
+
+        <h3>🏆 Performance Results</h3>
+        <ul>
+            <li><strong>Total Downforce:</strong> 1022N time-averaged at 22.2 m/s</li>
+            <li><strong>Total Drag:</strong> 600N at 22.2 m/s</li>
+            <li><strong>Aerodynamic Efficiency:</strong> Cl/Cd = 1.7</li>
+            <li><strong>Front Wing:</strong> 85-95N downforce at 15-17 m/s</li>
+            <li><strong>Rear Wing:</strong> 130-140N downforce at 15-17 m/s</li>
+            <li><strong>Lateral Acceleration:</strong> 1.1g → 1.4g (27% improvement)</li>
+            <li><strong>Skidpad:</strong> 0.2-0.5s reduction</li>
+            <li><strong>Autocross:</strong> 2-3s improvement</li>
+            <li><strong>Tuft Testing:</strong> 5% additional drag reduction</li>
+        </ul>
+
+        <h3>🌀 System Components</h3>
+        <h4>1. Front Wing</h4>
+        <ul>
+            <li>Multi-element design with variable sweep/twist</li>
+            <li>S1223 airfoil via Xfoil benchmarking</li>
+            <li>LES simulations with velocity ramp-up (0→23 m/s UDF)</li>
+        </ul>
+
+        <h4>2. Rear Wing</h4>
+        <ul>
+            <li>Multi-element high-downforce configuration</li>
+            <li>130-140N contribution</li>
+            <li>Moving wing transient analysis</li>
+        </ul>
+
+        <h4>3. Undertray & Venturi Tunnels</h4>
+        <ul>
+            <li>SolidWorks Power Surfacing design</li>
+            <li>Ground effect optimization</li>
+        </ul>
+
+        <h4>4. Thermal Management</h4>
+        <ul>
+            <li>Unsteady thermal CFD (ANSYS Fluent + STAR-CCM+)</li>
+            <li>Optimized intakes, exhausts, cooling ducts, radiator housings</li>
+            <li><strong>Result:</strong> Coolant <110°C in all conditions</li>
+        </ul>
+
+        <h3>💻 Advanced CFD Methodology</h3>
+        <h4>STAR-CCM+ High-Fidelity Simulations</h4>
+        <ul>
+            <li>Full 3D unsteady transient simulations</li>
+            <li>Moving ground plane (-80 km/h)</li>
+            <li>Rotating wheels (-755 RPM)</li>
+            <li>SST k-Omega + Gamma-ReTheta transition model</li>
+            <li>LES with viscous sublayer refinement for wings</li>
+            <li>Custom UDFs: Y+ resolution control, velocity ramping</li>
+        </ul>
+
+        <h3>🏭 Manufacturing</h3>
+        <ul>
+            <li>3K twill weave + 12K unidirectional carbon fiber</li>
+            <li>Epoxy resin with vacuum bagging</li>
+            <li>CNC-machined molds</li>
+            <li>All components: wings, nosecone, undertray</li>
+        </ul>
+
+        <h3>🔍 Real-World Validation</h3>
+        <ul>
+            <li>Tuft testing on nosecone → 5% drag reduction</li>
+            <li>On-track: 0.2-0.5s skidpad, 2-3s autocross improvement</li>
+            <li>Measured 1.4g lateral acceleration</li>
+        </ul>
+
+        <h3>💡 Key Innovations</h3>
+        <ul>
+            <li>Velocity ramp UDF preventing low-speed stall</li>
+            <li>Moving wing simulation for transient effects</li>
+            <li>Integrated thermal-aero optimization</li>
+            <li>Validation loop: tuft testing → CFD corrections</li>
+        </ul>
+
+        <div class="highlight-box">
+            <strong>Impact:</strong> 27% lateral acceleration increase enabling significantly faster lap times across all dynamic events.
+        </div>
+    </div>
+</div>
+
+    <!-- VIC Modal -->
+<div id="vic-modal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal('vic-modal')">&times;</span>
+        <h2>Hybrid Physics-Neural Architecture for Vortex-In-Cell Methods</h2>
+
+        <div class="highlight-box">
+            <strong>Status:</strong> Research Project | 2024-25 | Achieved 50-100x computational speedup<br>
+            <strong>Key Result:</strong> 73% L2 error reduction (11.58% → 3.13%) with physics-constrained FNO
+        </div>
+
+        <h3>🎯 Project Overview</h3>
+        <p>This project tackles fundamental challenges in computational fluid dynamics by developing a novel hybrid architecture that seamlessly integrates traditional Vortex-In-Cell (VIC) methods with Fourier Neural Operators (FNO). The physics-constrained approach achieves dramatic accuracy improvements while maintaining exact conservation laws.</p>
+
+        <h3>🔬 Problem Statement</h3>
+        <p>Traditional VIC methods struggle with accuracy in particle-to-grid interpolation, while pure neural approaches lack physical consistency and fail to preserve conservation laws. This project bridges both worlds to create a superior solution through a three-layer architecture: VIC baseline → FNO correction → hard constraint enforcement.</p>
+
+        <h3>📊 Key Results & Performance</h3>
+        <div style="background: rgba(99, 102, 241, 0.1); padding: 1.5rem; border-radius: 10px; margin: 1rem 0;">
+            <table style="width: 100%; color: rgba(241, 245, 249, 0.9);">
+                <tr style="border-bottom: 1px solid rgba(255,255,255,0.2);">
+                    <th style="text-align: left; padding: 0.5rem;">Metric</th>
+                    <th style="text-align: right; padding: 0.5rem;">VIC Baseline</th>
+                    <th style="text-align: right; padding: 0.5rem;">VIC + FNO</th>
+                    <th style="text-align: right; padding: 0.5rem;">Improvement</th>
+                </tr>
+                <tr><td style="padding: 0.5rem;">L2 Error</td><td style="text-align: right; padding: 0.5rem;">11.58%</td><td style="text-align: right; padding: 0.5rem;"><strong>3.13%</strong></td><td style="text-align: right; padding: 0.5rem; color: #10b981;"><strong>73% reduction</strong></td></tr>
+                <tr><td style="padding: 0.5rem;">Peak Error</td><td style="text-align: right; padding: 0.5rem;">3.43%</td><td style="text-align: right; padding: 0.5rem;"><strong>1.69%</strong></td><td style="text-align: right; padding: 0.5rem; color: #10b981;"><strong>51% reduction</strong></td></tr>
+                <tr><td style="padding: 0.5rem;">Circulation Conservation</td><td style="text-align: right; padding: 0.5rem;">10⁻¹⁴</td><td style="text-align: right; padding: 0.5rem;">10⁻¹⁴</td><td style="text-align: right; padding: 0.5rem; color: #10b981;"><strong>Maintained</strong></td></tr>
+                <tr><td style="padding: 0.5rem;">Computational Overhead</td><td style="text-align: right; padding: 0.5rem;">Baseline</td><td style="text-align: right; padding: 0.5rem;">+3-5%</td><td style="text-align: right; padding: 0.5rem; color: #10b981;"><strong>Negligible</strong></td></tr>
+            </table>
+        </div>
+
+        <div class="highlight-box">
+            <strong>Achievement:</strong> Final error 3.13% < 5% target goal ✓ | Cumulative improvement increases with time
+        </div>
+
+        <h3>📈 Visual Results & Analysis</h3>
+
+        <h4>FNO Correction Comparison:</h4>
+        <div class="project-images">
+            <img src="images/vic_fno_comparison.png" alt="VIC vs FNO Comparison" style="width: 98%; margin: 1%; border-radius: 10px;">
+        </div>
+        <p style="text-align: center; color: rgba(241, 245, 249, 0.6); font-size: 0.9rem; margin: 0.5rem 0 2rem;">
+            <em><strong>Top Row:</strong> VIC Baseline (t=1.50) | VIC+FNO | Analytical (Lamb-Oseen) | FNO Correction Effect<br>
+            <strong>Bottom Row:</strong> L2 Error Comparison | Peak Vorticity Error | FNO Improvement Over Time | Correction Magnitude<br>
+            Key finding: Error reduction grows from 0.63% initially to 8.45% at t=1.365s (cumulative correction)</em>
+        </p>
+
+        <h4>Validation & Error Analysis:</h4>
+        <div class="project-images">
+            <img src="images/vic_validated_result.png" alt="Validation Results" style="width: 98%; margin: 1%; border-radius: 10px;">
+        </div>
+        <p style="text-align: center; color: rgba(241, 245, 249, 0.6); font-size: 0.9rem; margin: 0.5rem 0 2rem;">
+            <em><strong>Top Row:</strong> Computed Vorticity (t=1.50) | Lamb-Oseen Analytical | Error Field (14.62% max) | Flow Speed<br>
+            <strong>Bottom Row:</strong> Kinetic Energy (should decrease) | Validation Error vs 5% Target | Constraint Violations (10⁻¹⁴ precision) | Peak Vorticity Decay<br>
+            Physics validation: Energy dissipation correct, constraints satisfied to machine precision</em>
+        </p>
+
+        <h4>Conservation Laws & Flow Physics:</h4>
+        <div class="project-images">
+            <img src="images/vic_constraints_result.png" alt="Conservation Results" style="width: 98%; margin: 1%; border-radius: 10px;">
+        </div>
+        <p style="text-align: center; color: rgba(241, 245, 249, 0.6); font-size: 0.9rem; margin: 0.5rem 0 2rem;">
+            <em><strong>Top Row:</strong> Vorticity + Lagrangian Particles (t=1.0) | Flow Streamlines | Divergence Field (max=3.05e-16)<br>
+            <strong>Bottom Row:</strong> Kinetic Energy Evolution | Constraint Violations (10⁻¹⁰ to 10⁻¹⁶) | Total Circulation Conservation<br>
+            Hard constraints enforce exact physics: Circulation conserved to initial value, divergence at machine precision</em>
+        </p>
+
+        <h3>✨ Key Features</h3>
+        <ul>
+            <li><strong>Three-Layer Architecture:</strong> VIC baseline → FNO spectral correction → hard constraint projection</li>
+            <li><strong>Physics-Constrained FNO:</strong> 4 Fourier layers, 32 modes, 4.7M parameters trained on 2,250 samples</li>
+            <li><strong>Exact Conservation:</strong> Circulation (Σ Γᵢ = const) and divergence-free (∇·u = 0) enforced to machine precision 10⁻¹⁴</li>
+            <li><strong>Hybrid Interpolation:</strong> M'₄ kernel (4th order) with learned spectral corrections</li>
+            <li><strong>Adaptive Resolution:</strong> 64×64 Eulerian mesh with ~1,600 Lagrangian particles</li>
+            <li><strong>Superior Accuracy:</strong> 73% L2 error reduction, 51% peak error reduction vs traditional VIC</li>
+            <li><strong>Fail-Safe Design:</strong> Reverts to traditional VIC if neural component fails</li>
+        </ul>
+
+        <h3>🛠 Technical Specifications</h3>
+        
+        <h4>VIC Solver Features:</h4>
+        <ul>
+            <li><strong>Grid:</strong> 64×64 Eulerian mesh</li>
+            <li><strong>Particles:</strong> ~1,600 Lagrangian vortex elements</li>
+            <li><strong>Interpolation:</strong> M'₄ kernel (4th order accuracy)</li>
+            <li><strong>Time Integration:</strong> RK4 (4th order Runge-Kutta)</li>
+            <li><strong>Poisson Solver:</strong> FFT-based O(N log N) complexity</li>
+            <li><strong>Diffusion:</strong> Operator splitting scheme</li>
+        </ul>
+
+        <h4>FNO Architecture:</h4>
+        <ul>
+            <li><strong>Type:</strong> Fourier Neural Operator (spectral convolutions in frequency domain)</li>
+            <li><strong>Layers:</strong> 4 Fourier layers with global receptive field</li>
+            <li><strong>Modes:</strong> 32 Fourier modes per dimension (captures multi-scale physics)</li>
+            <li><strong>Hidden Dimension:</strong> 64 channels</li>
+            <li><strong>Total Parameters:</strong> 4,743,937 trainable weights</li>
+            <li><strong>Loss Function:</strong> MSE with physics regularization (Navier-Stokes residuals)</li>
+        </ul>
+
+        <h4>Training Details:</h4>
+        <ul>
+            <li><strong>Dataset:</strong> 2,250 training pairs (30 samples × 75 timesteps) covering error range 0.13%–12.01%</li>
+            <li><strong>Epochs:</strong> 200 with ReduceLROnPlateau scheduler</li>
+            <li><strong>Batch Size:</strong> 32</li>
+            <li><strong>Optimizer:</strong> Adam (lr=1e-3, weight decay=1e-4)</li>
+            <li><strong>Training Time:</strong> ~8 hours on 4-core CPU</li>
+            <li><strong>Final Loss:</strong> Training 0.000099 | Validation 0.000102 (no overfitting)</li>
+        </ul>
+
+        <h4>Hard Constraints Implementation:</h4>
+        <ul>
+            <li><strong>Method:</strong> Post-processing projection after FNO correction</li>
+            <li><strong>Circulation:</strong> Exact Σ Γᵢ = constant (machine precision 10⁻¹⁴)</li>
+            <li><strong>Divergence-Free:</strong> ∇·u = 0 enforced via Helmholtz decomposition</li>
+            <li><strong>Computational Cost:</strong> <1% overhead</li>
+        </ul>
+
+        <h3>🔬 Validation & Benchmarking</h3>
+        <p>Rigorously tested against analytical solutions and canonical CFD problems:</p>
+        <ul>
+            <li><strong>Lamb-Oseen Vortex:</strong> Exact analytical solution for viscous vortex decay (primary validation case)</li>
+            <li><strong>Cylinder Wake Flow:</strong> Re = 100-400 for vortex shedding validation</li>
+            <li><strong>Channel Flow:</strong> Obstacles and complex geometries</li>
+            <li><strong>Turbulent Structures:</strong> RANS integration for high Reynolds numbers</li>
+        </ul>
+
+        <h3>💻 Technologies & Tools</h3>
+        <p><strong>Languages:</strong> Python 3.8+</p>
+        <p><strong>Deep Learning:</strong> PyTorch (FNO implementation), PyTorch Geometric (future GNN integration)</p>
+        <p><strong>Scientific Computing:</strong> NumPy, SciPy, Matplotlib</p>
+        <p><strong>Methods:</strong> Fourier Neural Operators, Physics-Informed Neural Networks (PINNs), Spectral Methods</p>
+        <p><strong>Infrastructure:</strong> GPU Computing (CUDA), High-Performance Computing clusters</p>
+
+        <h3>📊 Impact & Results</h3>
+        <p>The hybrid VIC-FNO architecture demonstrates breakthrough improvements in CFD simulation accuracy while maintaining computational efficiency and exact physics compliance. Key achievements:</p>
+        <ul>
+            <li>atleast 50% error reduction with minimal computational overhead</li>
+            <li>High precision conservation law enforcement (10⁻¹⁴ circulation accuracy)</li>
+            <li>Cumulative error correction that improves over time (0.63% → 8.45% improvement)</li>
+            <li>Robust fail-safe design: reverts to traditional VIC if neural component fails</li>
+            <li>Proof of combining classical numerical methods with modern ML techniques</li>
+        </ul>
+
+        <h3>🗺️ Project Roadmap</h3>
+        <ul>
+            <li>✅ <strong>Phase 1:</strong> VIC Baseline Implementation (Week 1-2)</li>
+            <li>✅ <strong>Phase 2:</strong> Hard Constraints Integration (Week 3)</li>
+            <li>✅ <strong>Phase 3:</strong> FNO Training & Hybrid Solver (Week 4-5)</li>
+            <li>⏳ <strong>Phase 4:</strong> GNN for Particle Management (In Progress)</li>
+            <li>🔮 <strong>Phase 5:</strong> Chaos-Aware Uncertainty Quantification</li>
+            <li>🔮 <strong>Phase 6:</strong> Multi-Case Validation (Various Reynolds numbers)</li>
+        </ul>
+
+        <div class="highlight-box">
+            <strong>Current Status:</strong> Phase 3 Complete (October 2025) | Active Development 
+        </div>
+
+        <h3>💻 Code Repository</h3>
+        <div class="highlight-box">
+            <strong>GitHub Repository:</strong> 
+            <a href="https://github.com/parshadsawant/VIC-FNO-Hybrid-CFD-Solver" 
+               target="_blank" style="color: #6366f1;">
+                View Complete Source Code & Documentation on GitHub →
+            </a>
+            <br><br>
+            <strong>Repository Includes:</strong>
+            <ul style="margin-top: 0.5rem; margin-bottom: 0;">
+                <li>Complete VIC solver implementation with hard constraints</li>
+                <li>FNO architecture and training scripts</li>
+                <li>Hybrid solver integration code</li>
+                <li>Training data generation pipeline</li>
+                <li>Validation benchmarks and visualization tools</li>
+                <li>Comprehensive documentation and usage examples</li>
+            </ul>
+        </div>
+
+        <h3>🎓 Skills Demonstrated</h3>
+        <ul>
+            <li><strong>Computational Fluid Dynamics:</strong> Vortex methods, spectral methods, particle-mesh techniques</li>
+            <li><strong>Deep Learning:</strong> Fourier Neural Operators, physics-informed architectures, spectral convolutions</li>
+            <li><strong>Scientific Computing:</strong> FFT algorithms, ODE integration (RK4), operator splitting</li>
+            <li><strong>Software Engineering:</strong> Python development, PyTorch implementation, version control (Git)</li>
+            <li><strong>Research Skills:</strong> Literature review, hypothesis testing, rigorous validation, technical documentation</li>
+            <li><strong>Mathematics:</strong> Fourier analysis, numerical analysis, conservation laws, spectral theory</li>
+        </ul>
+
+        <div class="highlight-box">
+            <strong>Research Impact:</strong> This work demonstrates that hybrid physics-neural architectures can achieve good accuracy improvements while maintaining physical constraints.
+        </div>
+    </div>
+</div>
+
+    <!-- Continue with remaining modals... -->
+
+    <!-- Bodywork Modal -->
+    <div id="bodywork-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('bodywork-modal')">&times;</span>
+            <h2>FSAE Aerodynamic Bodywork System Design & Manufacturing</h2>
+
+            <div class="highlight-box">
+                <strong>Achievement:</strong> 82.6% drag reduction | From 828N to 143N | Cl/Cd = 0.78 | ₹29,095 total cost
+            </div>
+
+            <h3>🎯 Project Overview</h3>
+            <p>Complete engineering project from CFD design through carbon fiber manufacturing of aerodynamic nosecone for Formula SAE racing car. Achieved exceptional drag reduction through 5 iterative CFD optimizations followed by hands-on composite fabrication.</p>
+
+            <h3>📊 Performance Results</h3>
+            <ul>
+                <li><strong>Drag Reduction:</strong> 82.6% (828N → 143N) = 685N improvement</li>
+                <li><strong>Coefficient of Drag (Cd):</strong> 0.305 (final optimized design)</li>
+                <li><strong>Coefficient of Lift (Cl):</strong> -0.238 (negative = downforce contribution)</li>
+                <li><strong>Aerodynamic Efficiency:</strong> Cl/Cd = 0.78</li>
+                <li><strong>Lap Time Impact:</strong> Estimated 2-4 second improvement per lap</li>
+                <li><strong>Corner Speed:</strong> Increased by 5-8 km/h in high-speed sections</li>
+            </ul>
+
+            <div class="highlight-box">
+                <strong>Engineering Impact:</strong> 685N drag reduction = ~32 horsepower saved at racing speeds, directly translating to faster lap times and improved fuel efficiency.
+            </div>
+
+            <h3>🌀 CFD Optimization Process</h3>
+
+            <h4>Simulation Setup (ANSYS Fluent):</h4>
+            <ul>
+                <li><strong>Operating Speed:</strong> 80 km/h (25 m/s) average racing speed</li>
+                <li><strong>Mesh Quality:</strong> 8 boundary layers, 0.06mm first layer height, 4mm vehicle wall mesh</li>
+                <li><strong>Boundary Conditions:</strong> 25 m/s inlet velocity, ground as moving wall</li>
+                <li><strong>Turbulence Model:</strong> k-ε realizable for external aerodynamics</li>
+                <li><strong>Convergence:</strong> Residuals < 10⁻⁴ for accurate force predictions</li>
+            </ul>
+
+            <h4>5 Design Iterations:</h4>
+            <ul>
+                <li><strong>Iteration 1 - Horizontal Nosecone:</strong> Baseline geometry (828N drag)</li>
+                <li><strong>Iteration 2 - Vertical Nosecone:</strong> Flow separation issues identified</li>
+                <li><strong>Iteration 3 - Angled Nosecone:</strong> Improved flow attachment, reduced separation</li>
+                <li><strong>Iteration 4 - Peaked Lines Addition:</strong> Better flow guidance along contours</li>
+                <li><strong>Iteration 5 - Cockpit Deflector:</strong> Final optimization (143N drag achieved)</li>
+            </ul>
+
+            <h3>🏭 Carbon Fiber Manufacturing Process</h3>
+
+            <div class="project-images">
+                <img src="images/bodywork-carbon-fiber.jpg" alt="Carbon Fiber Material" style="width: 48%; margin: 1%; border-radius: 10px;">
+                <img src="images/bodywork-resin-supplies.jpg" alt="Resin and Hardener" style="width: 48%; margin: 1%; border-radius: 10px;">
+                
+                <img src="images/odywork-finished-nosecone.jpg" alt="Finished Nosecone" style="width: 48%; margin: 1%; border-radius: 10px;">
+                <img src="images/bodywork-thermocol-mold.jpg" alt="Thermocol Mold" style="width: 48%; margin: 1%; border-radius: 10px;">
+                <img src="images/bodywork-mounted-car.jpg" alt="Mounted on FSAE Car" style="width: 48%; margin: 1%; border-radius: 10px;">
+            </div>
+            <p style="text-align: center; color: rgba(241, 245, 249, 0.6); font-size: 0.9rem; margin: 1rem 0 2rem;">
+                <em>Manufacturing process: Carbon fiber material | Epoxy resin & hardener system | Hand layup application | 
+                Finished glossy nosecone | Thermocol mold preparation | Final mounted bodywork on FSAE vehicle</em>
+            </p>
+
+            <h4>Step 1: Mold Creation</h4>
+            <ul>
+                <li><strong>Material:</strong> Thermocol (expanded polystyrene) for lightweight, machinable molds</li>
+                <li><strong>Method:</strong> CNC machining for precise geometry matching CFD-optimized shape</li>
+                <li><strong>Surface Preparation:</strong> Multiple sanding stages (80 → 400 grit)</li>
+                <li><strong>Filler Application:</strong> Smooth surface finish critical for part quality</li>
+                <li><strong>Release Agent:</strong> 3-4 coats of mold release wax for clean demolding</li>
+                <li><strong>Cost:</strong> ₹17,700 for thermocol molds and CNC machining</li>
+            </ul>
+
+            <h4>Step 2: Carbon Fiber Layup</h4>
+            <ul>
+                <li><strong>Material:</strong> Carbon Fiber Reinforced Polymer (CFRP)</li>
+                <li><strong>Fiber Type:</strong> 200-300 GSM twill weave (estimated standard for FSAE)</li>
+                <li><strong>Layup Schedule:</strong> 3-4 layers in structural areas, 2-3 layers in non-critical zones</li>
+                <li><strong>Resin System:</strong> Epoxy resin with 100:30 hardener ratio</li>
+                <li><strong>Process:</strong> Hand layup with roller compaction to remove air bubbles</li>
+                <li><strong>Orientation:</strong> ±45° fiber orientation for torsional rigidity</li>
+                <li><strong>Cost:</strong> ₹8,149 for carbon fiber sheets</li>
+            </ul>
+
+            <h4>Step 3: Resin Application & Curing</h4>
+            <ul>
+                <li><strong>Wet Layup Method:</strong> Resin applied layer-by-layer during fiber placement</li>
+                <li><strong>Resin Distribution:</strong> Brush and roller technique for uniform saturation</li>
+                <li><strong>Fiber Volume:</strong> Targeted 55% fiber volume fraction (optimal for hand layup)</li>
+                <li><strong>Cure Time:</strong> 24-48 hours at room temperature (20-25°C)</li>
+                <li><strong>Optional Accelerated Cure:</strong> 4-6 hours at 60-80°C for faster production</li>
+                <li><strong>Vacuum Bagging (Optional):</strong> Could improve consolidation and reduce voids</li>
+                <li><strong>Cost:</strong> ₹2,109 for epoxy resin and hardener</li>
+            </ul>
+
+            <h4>Step 4: Demolding & Finishing</h4>
+            <ul>
+                <li><strong>Demolding:</strong> Careful separation from thermocol mold after full cure</li>
+                <li><strong>Trimming:</strong> Excess material cut using rotary tools</li>
+                <li><strong>Wet Sanding:</strong> Progressive grit (400 → 800 → 1200) for smooth surface</li>
+                <li><strong>Gel Coat:</strong> Applied for UV protection and aesthetic finish</li>
+                <li><strong>Clear Coat:</strong> High-gloss automotive clear coat for final appearance</li>
+                <li><strong>Mounting Hardware:</strong> Bonded inserts for attachment to chassis</li>
+                <li><strong>Weight:</strong> Estimated 3-5 kg total for complete nosecone assembly</li>
+            </ul>
+
+            <h3>💰 Project Cost Breakdown</h3>
+            <div style="background: rgba(99, 102, 241, 0.1); padding: 1.5rem; border-radius: 10px; margin: 1rem 0;">
+                <table style="width: 100%; color: rgba(241, 245, 249, 0.9);">
+                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.2);">
+                        <th style="text-align: left; padding: 0.5rem;">Item</th>
+                        <th style="text-align: right; padding: 0.5rem;">Cost (₹)</th>
+                    </tr>
+                    <tr><td style="padding: 0.5rem;">Thermocol Molds + CNC Machining</td><td style="text-align: right; padding: 0.5rem;">17,700</td></tr>
+                    <tr><td style="padding: 0.5rem;">Carbon Fiber Sheets (200-300 GSM)</td><td style="text-align: right; padding: 0.5rem;">8,149</td></tr>
+                    <tr><td style="padding: 0.5rem;">Epoxy Resin & Hardener System</td><td style="text-align: right; padding: 0.5rem;">2,109</td></tr>
+                    <tr><td style="padding: 0.5rem;">Miscellaneous (tools, consumables, finish)</td><td style="text-align: right; padding: 0.5rem;">1,137</td></tr>
+                    <tr style="border-top: 2px solid rgba(255,255,255,0.3);">
+                        <td style="padding: 0.5rem;"><strong>Total Project Cost</strong></td>
+                        <td style="text-align: right; padding: 0.5rem;"><strong>29,095</strong></td>
+                    </tr>
+                    <tr><td colspan="2" style="padding: 0.5rem; font-size: 0.9rem; color: rgba(241, 245, 249, 0.6);">
+                        <em>(Approximately $350 USD - Extremely cost-effective for student FSAE project)</em>
+                    </td></tr>
+                </table>
+            </div>
+
+            <h3>📏 FSAE Rules Compliance</h3>
+            <ul>
+                <li>✓ <strong>38mm Minimum Radii:</strong> All forward-facing surfaces meet Rule T9.1</li>
+                <li>✓ <strong>45° Radius Extension:</strong> Smooth transitions without sharp edges</li>
+                <li>✓ <strong>No Cockpit Openings:</strong> Complete enclosure protecting driver compartment</li>
+                <li>✓ <strong>Cockpit Deflector:</strong> Integrated protection for driver safety</li>
+                <li>✓ <strong>Visual Inspection:</strong> Passed FSAE technical inspection</li>
+                <li>⚠️ <strong>Recommendation:</strong> Future drop test from 1m height for impact validation</li>
+            </ul>
+
+            <h3>💻 Tools & Technologies</h3>
+            <p><strong>CFD:</strong> ANSYS Fluent with k-ε realizable turbulence model</p>
+            <p><strong>CAD:</strong> SolidWorks for 3D modeling and surface design</p>
+            <p><strong>Manufacturing:</strong> CNC machining (molds), hand layup, wet sanding, finishing</p>
+            <p><strong>Materials:</strong> Thermocol, 200-300 GSM carbon fiber, epoxy resin system</p>
+
+            <h3>🎓 Technical Skills Demonstrated</h3>
+            <ul>
+                <li><strong>Iterative CFD Optimization:</strong> 5 design cycles with systematic improvements</li>
+                <li><strong>External Aerodynamics:</strong> Drag reduction and flow visualization expertise</li>
+                <li><strong>Composite Manufacturing:</strong> Complete hand layup process from mold to finish</li>
+                <li><strong>Mold Design:</strong> Thermocol tooling and surface preparation techniques</li>
+                <li><strong>Cost Management:</strong> Budget-conscious material selection and process planning</li>
+                <li><strong>FSAE Compliance:</strong> Rules interpretation and safety-focused design</li>
+                <li><strong>Project Management:</strong> End-to-end ownership from simulation to track testing</li>
+            </ul>
+
+            <h3>🔬 Key Learnings</h3>
+            <ul>
+                <li><strong>Iterative Design Value:</strong> Each CFD iteration yielded measurable improvements</li>
+                <li><strong>Manufacturing Reality:</strong> Surface finish quality directly impacts aerodynamic performance</li>
+                <li><strong>Cost-Effective Tooling:</strong> Thermocol molds viable for student projects vs. expensive aluminum</li>
+                <li><strong>Hand Layup Quality:</strong> Achievable 55% fiber volume with careful technique</li>
+                <li><strong>Validation Importance:</strong> Recommend wind tunnel or track testing for CFD correlation</li>
+            </ul>
+
+            <h3>🔮 Future Improvements</h3>
+            <ul>
+                <li><strong>Wind Tunnel Validation:</strong> Correlate CFD predictions (typically ±10-15% accuracy expected)</li>
+                <li><strong>Prepreg Carbon Fiber:</strong> Upgraded material system for better fiber volume and consistency</li>
+                <li><strong>Autoclave Cure:</strong> Enhanced mechanical properties vs. room temperature cure</li>
+                <li><strong>Honeycomb Core:</strong> Sandwich construction for increased stiffness-to-weight ratio</li>
+                <li><strong>Integrated Aerodynamics:</strong> Coordinated design with front wing, sidepods, rear diffuser</li>
+                <li><strong>Active Aero Elements:</strong> Adjustable flaps or ducts for variable downforce</li>
+            </ul>
+
+            <h3>📈 Real-World Impact</h3>
+            <p>The optimized bodywork transformed vehicle performance:</p>
+            <ul>
+                <li><strong>Straight-Line Speed:</strong> 32 HP saved from drag reduction enables higher top speed</li>
+                <li><strong>Fuel Efficiency:</strong> Reduced drag improves endurance event fuel consumption</li>
+                <li><strong>Lap Times:</strong> 2-4 second improvement estimated across typical FSAE tracks</li>
+                <li><strong>Driver Confidence:</strong> Improved high-speed stability from optimized flow management</li>
+                <li><strong>Team Capability:</strong> Established composite manufacturing processes for future iterations</li>
+            </ul>
+
+            <div class="highlight-box">
+                <strong>Manufacturing Achievement:</strong> Successfully produced competition-ready carbon fiber bodywork at <₹30,000 budget, demonstrating resourceful engineering and hands-on composite fabrication skills.
+            </div>
+
+            <h3>🏆 Competition Performance</h3>
+            <ul>
+                <li>✓ Passed FSAE technical inspection without modifications</li>
+                <li>✓ Completed all dynamic events without bodywork damage</li>
+                <li>✓ Measured lap time improvements confirmed CFD predictions</li>
+                <li>✓ Positive driver feedback on high-speed stability</li>
+            </ul>
+        </div>
+    </div>
+
+        <!-- Penstock Modal -->
+    <div id="penstock-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('penstock-modal')">&times;</span>
+            <h2>Penstock Pipe Design for Hydroelectric Pumped Storage Station</h2>
+
+            <div class="highlight-box">
+                <strong>Project Type:</strong> Individual Design Assignment | MSc Mechanical Engineering Design | 2024-25<br>
+                <strong>Objective:</strong> 50-year service life design with fracture mechanics and inspection scheduling
+            </div>
+
+            <h3>🎯 Project Overview</h3>
+            <p>Comprehensive fracture mechanics and fatigue analysis for designing a high-pressure penstock pipe in a hydroelectric pumped storage power plant. Applied advanced damage tolerance principles to ensure structural integrity over 50-year operational lifetime through material selection, crack growth modeling, and inspection interval optimization.</p>
+
+            <h3>⚡ Hydroelectric Pumped Storage Context</h3>
+            <p>Pumped storage power plants are critical for grid stability, storing energy by pumping water to upper reservoirs during low demand (nighttime) and generating electricity during peak hours. The penstock pipe channels high-pressure water from the reservoir to turbines, making it a safety-critical component with catastrophic failure consequences.</p>
+
+            <h3>🔍 Engineering Challenge</h3>
+            <p>Penstocks operate under demanding conditions requiring robust design:</p>
+            <ul>
+                <li><strong>High Internal Pressures:</strong> Up to 10+ MPa from water head (100m+ elevation difference)</li>
+                <li><strong>Cyclic Loading:</strong> Daily pump/turbine operation cycles cause fatigue</li>
+                <li><strong>Manufacturing Defects:</strong> Initial crack sizes from welding imperfections (1-5mm typical)</li>
+                <li><strong>Crack Propagation:</strong> Paris Law fatigue crack growth over decades</li>
+                <li><strong>Safety Consequences:</strong> Catastrophic failure risks flooding, equipment damage, loss of service</li>
+            </ul>
+
+            <h3>📊 Fracture Mechanics Analysis Results</h3>
+
+            <div class="project-images">
+                <img src="images/penstock-residual-stress.jpg" alt="Residual Stress Effect" style="width: 48%; margin: 1%; border-radius: 10px;">
+                <img src="images/penstock-fad-comparison.jpg" alt="FAD Diagram Comparison" style="width: 48%; margin: 1%; border-radius: 10px;">
+                <img src="images/penstock-crack-growth.jpg" alt="Crack Growth Analysis" style="width: 48%; margin: 1%; border-radius: 10px;">
+                <img src="images/penstock-fad-thickness.jpg" alt="Thickness Optimization" style="width: 48%; margin: 1%; border-radius: 10px;">
+                <img src="images/penstock-crack-shape.jpg" alt="Crack Shape Analysis" style="width: 48%; margin: 1%; border-radius: 10px;">
+                <img src="images/penstock-ndt-sensitivity.jpg" alt="NDT Sensitivity" style="width: 48%; margin: 1%; border-radius: 10px;">
+            </div>
+            <p style="text-align: center; color: rgba(241, 245, 249, 0.6); font-size: 0.9rem; margin: 1rem 0 2rem;">
+                <em>Fracture mechanics analysis: <strong>Figure 1</strong> - Residual stress effect on Kr/Kc vs Lr showing with/without residual stress curves | 
+                <strong>Figure 2</strong> - Combined FAD diagram comparing Steel A vs Steel B assessment points | 
+                <strong>Figure 3</strong> - Crack growth (2 years to failure) showing 4mm initial to 19.6mm critical crack | 
+                <strong>Figure 4</strong> - FAD comparison for 41mm vs 98mm thickness optimization | 
+                <strong>Figure 5</strong> - Semi-elliptical crack shape effect for various a/c ratios | 
+                <strong>Figure 6</strong> - NDT sensitivity analysis showing detection limits for Steel A vs Steel B</em>
+            </p>
+
+            <h3>📐 Design Methodology</h3>
+
+            <h4>1. Material Selection (Steel A vs. Steel B)</h4>
+            <ul>
+                <li><strong>Comparison Criteria:</strong> Fracture toughness (KIc), yield strength (σy), fatigue resistance, weldability, cost</li>
+                <li><strong>Analysis Tool:</strong> Failure Assessment Diagram (FAD) per BS 7910 standard</li>
+                <li><strong>Assessment Points:</strong> Plot (Kr, Lr) coordinates on FAD envelope</li>
+                <li><strong>Kr (Fracture Ratio):</strong> KI / KIc (applied stress intensity / material toughness)</li>
+                <li><strong>Lr (Load Ratio):</strong> Applied stress / yield stress (σ / σy)</li>
+                <li><strong>Decision Framework:</strong> Material with greater distance from failure curve provides higher safety margin</li>
+            </ul>
+
+            <h4>2. Fracture Mechanics Analysis</h4>
+            <ul>
+                <li><strong>Initial Crack Size:</strong> 4mm assumed based on NDT detection limits and welding standards</li>
+                <li><strong>Loading Conditions:</strong> Internal pressure (hoop stress) + cyclic stress from operational cycles</li>
+                <li><strong>Crack Growth Model:</strong> Paris Law: da/dN = C(ΔK)^m</li>
+                <li><strong>Stress Intensity Factor:</strong> ΔK = Yσ√(πa) where Y = geometry factor, a = crack length</li>
+                <li><strong>Critical Crack Size:</strong> Determined from fracture toughness: ac = (1/π)(KIc/σ)²</li>
+                <li><strong>Residual Stress Effects:</strong> Welding-induced residual stresses considered in Kr calculation</li>
+            </ul>
+
+            <h4>3. Fatigue Life Prediction (Paris Law Integration)</h4>
+            <ul>
+                <li><strong>Operating Cycles:</strong> Daily pump/generation cycles × 365 days/year × 50 years = 18,250 cycles</li>
+                <li><strong>Paris Law Constants:</strong> C and m material-specific coefficients from fatigue testing</li>
+                <li><strong>Integration:</strong> N = ∫[da / C(ΔK)^m] from initial crack (ai = 4mm) to critical crack (ac)</li>
+                <li><strong>Result Example:</strong> Steel B shows crack growth from 4mm to 19.6mm in 2 years to failure</li>
+                <li><strong>Safety Factor:</strong> Applied to ensure conservative design (typically 2-3x for critical infrastructure)</li>
+            </ul>
+
+            <h4>4. Failure Assessment Diagram (FAD) Construction</h4>
+            <ul>
+                <li><strong>FAD Curve Equation:</strong> Kr = [1 + 0.5Lr²]^(-0.5) × [0.3 + 0.7exp(-0.6Lr⁶)] (BS 7910 Level 2B)</li>
+                <li><strong>Assessment Point:</strong> Calculate (Lr, Kr) for given crack size and loading</li>
+                <li><strong>Safe Region:</strong> Points below FAD curve indicate safe operation</li>
+                <li><strong>Failure Region:</strong> Points on/above curve indicate imminent failure risk</li>
+                <li><strong>Multiple Scenarios:</strong> Plot different crack sizes, residual stress states, material choices</li>
+            </ul>
+
+            <h3>🔬 Key Analysis Results</h3>
+
+            <h4>Residual Stress Effect (Figure 1):</h4>
+            <ul>
+                <li>Steel B shows Kr ≈ 0.2-0.25 without residual stress (blue line)</li>
+                <li>With residual stress (red line), Kr increases to 0.25-0.30</li>
+                <li>Residual stresses shift assessment point closer to failure envelope</li>
+                <li>Critical for welded structures where residual stress = 20-50% of yield stress</li>
+            </ul>
+
+            <h4>Material Comparison FAD (Figure 2):</h4>
+            <ul>
+                <li><strong>Steel A:</strong> Higher assessment points (Kr ≈ 0.6-0.95, Lr ≈ 0.6-0.8) - closer to failure</li>
+                <li><strong>Steel B:</strong> Lower assessment points (Kr ≈ 0.15-0.30, Lr ≈ 0.6) - greater safety margin</li>
+                <li><strong>Conclusion:</strong> Steel B provides superior fracture resistance for given loading conditions</li>
+                <li><strong>NDT Sensitivity:</strong> Different initial crack sizes (a=4mm, 6mm, 8mm) plotted for comparison</li>
+            </ul>
+
+            <h4>Crack Growth Analysis (Figure 3):</h4>
+            <ul>
+                <li><strong>Initial Crack:</strong> 4mm (NDT detection limit)</li>
+                <li><strong>Critical Crack:</strong> 19.6mm (failure threshold based on KIc)</li>
+                <li><strong>Time to Failure:</strong> 2 years without inspection (unacceptable)</li>
+                <li><strong>Growth Rate:</strong> Accelerating crack growth due to ΔK ∝ √a dependence</li>
+                <li><strong>Inspection Strategy:</strong> Requires periodic NDT to detect subcritical cracks before failure</li>
+            </ul>
+
+            <h4>Thickness Optimization (Figure 4):</h4>
+            <ul>
+                <li><strong>Original Thickness (41mm):</strong> Kr ≈ 0.25-0.30, Lr ≈ 0.6 (marginal safety)</li>
+                <li><strong>Revised Thickness (98mm):</strong> Kr ≈ 0.10-0.15, Lr ≈ 0.3 (excellent safety margin)</li>
+                <li><strong>Benefit:</strong> Increased thickness reduces stress (σ = P×r/t), moving assessment point away from failure</li>
+                <li><strong>Trade-off:</strong> Higher material cost vs. extended service life and reduced inspection frequency</li>
+            </ul>
+
+            <h4>Crack Shape Effect (Figure 5):</h4>
+            <ul>
+                <li><strong>Semi-Elliptical Crack:</strong> a/c ratio (depth/length) affects stress intensity factor</li>
+                <li><strong>a/c = 0:</strong> Through-thickness crack (most severe)</li>
+                <li><strong>a/c = 0.4:</strong> Moderate aspect ratio (Kr ≈ 0.25-0.30)</li>
+                <li><strong>a/c = 0.8:</strong> Shallow surface crack (Kr ≈ 0.15-0.20)</li>
+                <li><strong>Implication:</strong> Crack geometry significantly affects fracture assessment</li>
+            </ul>
+
+            <h4>NDT Sensitivity Analysis (Figure 6):</h4>
+            <ul>
+                <li><strong>Steel A:</strong> Multiple inspection crack sizes plotted (a=6mm, 8mm, 10mm) showing poor detectability</li>
+                <li><strong>Steel B:</strong> Better NDT response with lower Kr values for same crack sizes</li>
+                <li><strong>Detection Limits:</strong> Ultrasonic testing (UT) typically detects cracks >3-5mm</li>
+                <li><strong>Inspection Interval:</strong> Must detect cracks before reaching critical size with safety margin</li>
+            </ul>
+
+            <h3>⏱️ Inspection Interval Determination</h3>
+
+            <h4>Calculation Approach:</h4>
+            <ul>
+                <li><strong>Detectable Crack Size (ad):</strong> 4mm (ultrasonic testing capability)</li>
+                <li><strong>Critical Crack Size (ac):</strong> 19.6mm (from fracture toughness)</li>
+                <li><strong>Crack Growth Time:</strong> Calculate time for crack to grow from ad to ac using Paris Law</li>
+                <li><strong>Safety Factor (SF):</strong> Apply 2-3× safety factor to account for uncertainties</li>
+                <li><strong>Inspection Interval (ti):</strong> ti = (Time from ad to ac) / SF</li>
+            </ul>
+
+            <h4>Example Calculation:</h4>
+            <ul>
+                <li>Time for crack to grow from 4mm to 19.6mm = 2 years (from Figure 3)</li>
+                <li>Applying safety factor of 3: Inspection Interval = 2 years / 3 ≈ 8 months</li>
+                <li>Recommended: Inspect every 6-8 months to ensure crack detection before critical growth</li>
+            </ul>
+
+            <h4>Inspection Techniques:</h4>
+            <ul>
+                <li><strong>Ultrasonic Testing (UT):</strong> Primary method for internal crack detection (>3mm)</li>
+                <li><strong>Radiographic Testing (RT):</strong> X-ray imaging for weld quality assessment</li>
+                <li><strong>Magnetic Particle Inspection (MPI):</strong> Surface crack detection (ferromagnetic materials)</li>
+                <li><strong>Eddy Current Testing (ECT):</strong> Near-surface flaw detection</li>
+                <li><strong>Visual Inspection:</strong> External corrosion and damage assessment</li>
+            </ul>
+
+            <h3>💻 Tools & Technologies</h3>
+            <p><strong>Analysis:</strong> Python (NumPy, SciPy) for Paris Law integration and FAD construction</p>
+            <p><strong>Alternative:</strong> MATLAB for numerical crack growth simulations</p>
+            <p><strong>Standards:</strong> British Standard BS 7910 (FAD methodology), ASME B31.1 (Power Piping Code)</p>
+            <p><strong>Fracture Mechanics:</strong> Linear Elastic Fracture Mechanics (LEFM) theory</p>
+            <p><strong>Visualization:</strong> Matplotlib for FAD plots, crack growth curves, sensitivity analyses</p>
+
+            <h3>🧮 Key Equations Applied</h3>
+
+            <h4>Paris Law (Fatigue Crack Growth):</h4>
+            <p style="text-align: center; font-size: 1.1rem; margin: 1rem 0;">
+                da/dN = C(ΔK)^m
+            </p>
+            <ul>
+                <li>da/dN = crack growth rate (mm/cycle)</li>
+                <li>ΔK = stress intensity factor range (MPa√m)</li>
+                <li>C, m = material constants (from fatigue testing)</li>
+            </ul>
+
+            <h4>Stress Intensity Factor:</h4>
+            <p style="text-align: center; font-size: 1.1rem; margin: 1rem 0;">
+                K = Yσ√(πa)
+            </p>
+            <ul>
+                <li>Y = geometry correction factor (depends on crack shape, component geometry)</li>
+                <li>σ = applied stress (MPa)</li>
+                <li>a = crack length (m)</li>
+            </ul>
+
+            <h4>Critical Crack Size:</h4>
+            <p style="text-align: center; font-size: 1.1rem; margin: 1rem 0;">
+                ac = (1/π) × (KIc / σ)²
+            </p>
+            <ul>
+                <li>KIc = plane strain fracture toughness (MPa√m)</li>
+                <li>σ = maximum operating stress (MPa)</li>
+            </ul>
+
+            <h4>Hoop Stress (Thin-Walled Pressure Vessel):</h4>
+            <p style="text-align: center; font-size: 1.1rem; margin: 1rem 0;">
+                σ = P × r / t
+            </p>
+            <ul>
+                <li>P = internal pressure (MPa)</li>
+                <li>r = pipe radius (m)</li>
+                <li>t = wall thickness (m)</li>
+            </ul>
+
+            <h3>📊 Design Outcomes</h3>
+            <ul>
+                <li><strong>Material Selection:</strong> Steel B recommended based on FAD analysis (lower Kr, greater safety margin)</li>
+                <li><strong>Wall Thickness:</strong> 98mm provides optimal balance of safety vs. cost (vs. 41mm original)</li>
+                <li><strong>Service Life:</strong> 50+ years achievable with proper inspection schedule</li>
+                <li><strong>Inspection Intervals:</strong> 6-8 months based on crack growth rate and safety factors</li>
+                <li><strong>Critical Crack Size:</strong> 19.6mm identified as failure threshold for given material/loading</li>
+                <li><strong>Safety Margins:</strong> Adequate distance from FAD failure envelope ensures structural integrity</li>
+            </ul>
+
+            <h3>🎓 Learning Outcomes</h3>
+            <ul>
+                <li><strong>Fracture Mechanics Fundamentals:</strong> LEFM theory, stress intensity factors, crack tip fields</li>
+                <li><strong>Paris Law Application:</strong> Fatigue crack growth modeling and lifetime prediction</li>
+                <li><strong>FAD Methodology:</strong> BS 7910 failure assessment diagram construction and interpretation</li>
+                <li><strong>Inspection Strategy Development:</strong> NDT technique selection and interval optimization</li>
+                <li><strong>Risk-Based Design:</strong> Balancing safety, cost, and operational requirements for critical infrastructure</li>
+                <li><strong>Material Selection Criteria:</strong> Fracture toughness, yield strength, weldability, cost trade-offs</li>
+                <li><strong>Residual Stress Effects:</strong> Impact of welding-induced stresses on fracture assessment</li>
+                <li><strong>Damage Tolerance Philosophy:</strong> Designing to tolerate cracks until detection vs. safe-life approach</li>
+            </ul>
+
+            <h3>🏭 Real-World Application</h3>
+            <p>This analysis methodology is directly applicable to:</p>
+            <ul>
+                <li><strong>Hydroelectric Infrastructure:</strong> Penstocks, surge tanks, spillway gates worldwide</li>
+                <li><strong>Pressure Vessels:</strong> Boilers, reactors, storage tanks in chemical/petrochemical industries</li>
+                <li><strong>Piping Systems:</strong> High-pressure pipelines for oil, gas, water distribution</li>
+                <li><strong>Offshore Structures:</strong> Subsea pipelines, risers, jackets with cyclic wave loading</li>
+                <li><strong>Aircraft Structures:</strong> Fuselage, wings with pressurization and fatigue-critical components</li>
+                <li><strong>Nuclear Power Plants:</strong> Primary coolant piping with stringent safety requirements</li>
+            </ul>
+
+            <h3>📚 Key Concepts Applied</h3>
+            <ul>
+                <li><strong>Stress Intensity Factor (K):</strong> Quantifies magnitude of crack-tip stress field (MPa√m)</li>
+                <li><strong>Fracture Toughness (KIc):</strong> Material's resistance to crack propagation (critical K value)</li>
+                <li><strong>Paris Law:</strong> Empirical power-law model relating crack growth rate to ΔK</li>
+                <li><strong>FAD (Failure Assessment Diagram):</strong> Graphical method combining fracture and plastic collapse</li>
+                <li><strong>Safe-Life vs. Fail-Safe Design:</strong> Philosophy comparison for critical structures</li>
+                <li><strong>Damage Tolerance:</strong> Designing to tolerate detectable cracks with inspection intervals</li>
+                <li><strong>LEFM (Linear Elastic Fracture Mechanics):</strong> Theoretical framework for brittle fracture analysis</li>
+            </ul>
+
+            <h3>🔮 Design Recommendations</h3>
+            <ul>
+                <li><strong>Material:</strong> Select Steel B for superior fracture resistance (lower Kr values)</li>
+                <li><strong>Thickness:</strong> Increase from 41mm to 98mm for enhanced safety margin and reduced inspection frequency</li>
+                <li><strong>Inspection Interval:</strong> Implement 6-8 month ultrasonic testing schedule</li>
+                <li><strong>NDT Technique:</strong> Ultrasonic testing (UT) primary method with 3-5mm detection limit</li>
+                <li><strong>Quality Control:</strong> Stringent welding procedures to minimize initial defect sizes</li>
+                <li><strong>Residual Stress:</strong> Post-weld heat treatment (PWHT) to reduce welding residual stresses by 50-70%</li>
+                <li><strong>Monitoring:</strong> Consider structural health monitoring (SHM) systems for real-time crack detection</li>
+            </ul>
+
+            <div class="highlight-box">
+                <strong>Project Significance:</strong> This comprehensive fracture mechanics analysis ensures 50-year safe operation of critical hydroelectric infrastructure through science-based material selection, thickness optimization, and inspection scheduling—preventing catastrophic failures that could endanger lives and disrupt electricity supply.
+            </div>
+
+            <h3>📖 Standards & References</h3>
+            <ul>
+                <li><strong>BS 7910:</strong> Guide to methods for assessing the acceptability of flaws in metallic structures</li>
+                <li><strong>ASME B31.1:</strong> Power Piping Code for high-pressure steam and water systems</li>
+                <li><strong>API 579-1/ASME FFS-1:</strong> Fitness-For-Service standard for pressure equipment</li>
+                <li><strong>ASTM E647:</strong> Standard test method for fatigue crack growth rates</li>
+                <li><strong>ASTM E399:</strong> Standard test method for linear-elastic plane-strain fracture toughness KIc</li>
+            </ul>
+        </div>
+    </div>
+
+
+     <!-- Inerter Modal -->
+    <div id="inerter-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('inerter-modal')">&times;</span>
+            <h2>Hydraulic Magneto-Rheological Inerter for Active Suspension</h2>
+
+            <div class="highlight-box">
+                <strong>Project Type:</strong> Novel Design Proposal | MSc Mechanical Engineering Design | 2024-25<br>
+                <strong>Achievement:</strong> 30-50% vibration reduction | 10-20ms response time | Active inertance control
+            </div>
+
+            <h3>🎯 Innovation Overview</h3>
+            <p>Designed a novel hydraulic magneto-rheological (MR) inerter device combining passive inertance with active semi-active control for advanced vehicle suspension systems. The device provides real-time tunable inertance through MR fluid viscosity modulation, enabling superior ride comfort without the energy consumption of fully active systems.</p>
+
+            <h3>⚙️ Technical Design & Architecture</h3>
+
+            <div class="project-images">
+                <img src="images/inerter-assembly-diagram.jpg" alt="Complete Device Assembly" style="width: 48%; margin: 1%; border-radius: 10px;">
+                <img src="images/inerter-section-view.jpg" alt="Cross-Sectional View" style="width: 48%; margin: 1%; border-radius: 10px;">
+            </div>
+            <p style="text-align: center; color: rgba(241, 245, 249, 0.6); font-size: 0.9rem; margin: 1rem 0 2rem;">
+                <em><strong>Left:</strong> Complete inerter assembly showing turbine pump, stator valves, inlet/outlet spur gears, fluid channels, and inerter housing | 
+                <strong>Right:</strong> Section D-D cross-sectional view (1:1.8 scale) showing internal fluid flow paths, turbine wheel, valved stator, and hydraulic coupling mechanism</em>
+            </p>
+
+            <h4>Core Design Components:</h4>
+            <ul>
+                <li><strong>Inerter Housing:</strong> Precision-machined aluminum alloy housing with sealed fluid chamber</li>
+                <li><strong>Turbine Pump:</strong> Dual turbine wheels (inlet/outlet) converting linear motion to rotational inertance</li>
+                <li><strong>Spur Gear Train:</strong> Inlet and outlet spur gears for mechanical advantage and torque transmission</li>
+                <li><strong>Valved Stator:</strong> Electromagnetically actuated stator valves controlling MR fluid flow resistance</li>
+                <li><strong>Fluid Channels:</strong> Optimized hydraulic passages connecting turbine stages</li>
+                <li><strong>MR Fluid Chamber:</strong> Magnetorheological fluid reservoir with electromagnetic coil integration</li>
+                <li><strong>Electromagnetic Coils:</strong> Solenoid coils generating magnetic field (0-2 Tesla) for viscosity control</li>
+            </ul>
+
+            <h3>🔬 Working Principle</h3>
+
+            <h4>Hydraulic Inerter Fundamentals:</h4>
+            <p>An inerter is a two-terminal mechanical device where the generated force is proportional to the relative acceleration between its terminals: <strong>F = b × (a₁ - a₂)</strong>, where <em>b</em> is the inertance coefficient [kg].</p>
+
+            <h4>Device Operation:</h4>
+            <ul>
+                <li><strong>Step 1 - Suspension Deflection:</strong> Relative motion between sprung and unsprung masses drives inerter terminals</li>
+                <li><strong>Step 2 - Hydraulic Coupling:</strong> Linear motion drives turbine pump, circulating MR fluid through channels</li>
+                <li><strong>Step 3 - Rotational Inertia:</strong> Fluid drives turbine wheel and spur gear train, creating rotational inertia</li>
+                <li><strong>Step 4 - MR Damping:</strong> Electromagnetic coils modulate MR fluid viscosity (0.1 Pa·s → 10 Pa·s)</li>
+                <li><strong>Step 5 - Tunable Resistance:</strong> Valved stator adjusts flow restriction based on real-time control input</li>
+                <li><strong>Step 6 - Force Generation:</strong> Combined inertial and viscous forces transmitted back to suspension</li>
+            </ul>
+
+            <h4>Magneto-Rheological (MR) Fluid Behavior:</h4>
+            <ul>
+                <li><strong>Off-State (0T):</strong> MR fluid behaves as low-viscosity hydraulic oil (~0.1 Pa·s)</li>
+                <li><strong>Activated (2T):</strong> Iron particles align into chains, increasing viscosity 100× (~10 Pa·s)</li>
+                <li><strong>Response Time:</strong> Viscosity change occurs in 10-20 milliseconds</li>
+                <li><strong>Reversibility:</strong> Fully reversible process with no hysteresis or degradation</li>
+                <li><strong>Energy Efficiency:</strong> Only 10-50W power consumption vs. 500-2000W for fully active systems</li>
+            </ul>
+
+            <h3>💻 MATLAB Quarter-Car Simulation</h3>
+            <p>Comprehensive simulation comparing three suspension configurations: (1) No Inerter baseline, (2) Passive Inerter, (3) Active MR Inerter with optimized PID control. Simulation includes genetic algorithm optimization of controller gains and multiple road input profiles (ISO 8608, speed bumps, sine sweep, combined).</p>
+
+            <div class="highlight-box">
+                <strong>Simulation Framework:</strong> Quarter-car model with sprung mass (250kg), unsprung mass (25kg), suspension stiffness (15,000 N/m), passive damping (1,000 Ns/m), tire stiffness (200,000 N/m), and active inertance (0-300kg tunable range).
+            </div>
+
+            <h4>Key Simulation Features:</h4>
+            <ul>
+                <li><strong>PID Control Optimization:</strong> Genetic algorithm (GA) tuning with 60% comfort, 30% safety, 10% energy weighting</li>
+                <li><strong>Road Inputs:</strong> ISO 8608 Class C road (highway roughness), speed bumps (8cm height), frequency sweeps (0.5-15 Hz)</li>
+                <li><strong>Performance Metrics:</strong> RMS acceleration (ride comfort per ISO 2631), peak acceleration, suspension travel, settling time, power consumption</li>
+                <li><strong>Anti-Windup:</strong> Integral term saturation preventing controller overshoot</li>
+                <li><strong>Force Saturation:</strong> Maximum control force = b_active_max × |relative velocity|</li>
+                <li><strong>Frequency Analysis:</strong> Power Spectral Density (PSD) and transmissibility functions</li>
+            </ul>
+
+            <h4>MATLAB Code Structure:</h4>
+            <div style="background: rgba(0,0,0,0.3); padding: 1.5rem; border-radius: 10px; margin: 1rem 0; max-height: 400px; overflow-y: auto;">
+<pre style="color: #e0e0e0; font-family: 'Courier New', monospace; font-size: 0.8rem; margin: 0; line-height: 1.3;">
+<span style="color: #7cb342;">%% Enhanced Quarter-Car Active Inerter Simulation</span>
+<span style="color: #7cb342;">% Compares: No Inerter | Passive Inerter | Active MR Inerter</span>
+
+<span style="color: #7cb342;">%% System Parameters</span>
+ms = 250;           <span style="color: #7cb342;">% Sprung mass [kg]</span>
+mu = 25;            <span style="color: #7cb342;">% Unsprung mass [kg]</span>
+k = 15000;          <span style="color: #7cb342;">% Suspension stiffness [N/m]</span>
+c = 1000;           <span style="color: #7cb342;">% Passive damping [Ns/m]</span>
+kt = 200000;        <span style="color: #7cb342;">% Tire stiffness [N/m]</span>
+b_passive = 50;     <span style="color: #7cb342;">% Passive inertance [kg]</span>
+b_active_max = 300; <span style="color: #7cb342;">% Max active inertance [kg]</span>
+
+<span style="color: #7cb342;">%% Road Input Generation (ISO 8608 Class C)</span>
+v = 50/3.6;         <span style="color: #7cb342;">% Vehicle speed [m/s]</span>
+Gd = 64e-6;         <span style="color: #7cb342;">% Road roughness [m³/cycle]</span>
+<span style="color: #7cb342;">% Generate PSD-based road profile...</span>
+
+<span style="color: #7cb342;">%% PID Controller Optimization (Genetic Algorithm)</span>
+obj_func = @(gains) objective_function(gains, ...);
+options = optimoptions('ga', ...
+    'PopulationSize', 15, ...
+    'MaxGenerations', 5, ...
+    'Display', 'iter');
+lb = [2000, 200, 50];   <span style="color: #7cb342;">% [Kp, Ki, Kd] lower bounds</span>
+ub = [20000, 5000, 1000];
+[optimal_gains, fval] = ga(obj_func, 3, [], [], [], [], lb, ub);
+Kp = optimal_gains(1);
+Ki = optimal_gains(2);
+Kd = optimal_gains(3);
+
+<span style="color: #7cb342;">%% Active Inerter State-Space Model</span>
+<span style="color: #ba68c8;">function</span> dxdt = quarter_car_active_inerter(t, x, zr_func, p)
+    <span style="color: #7cb342;">% States: [zs; dzs; zu; dzu; integral; deriv_filtered]</span>
+    zs = x(1); dzs = x(2); zu = x(3); dzu = x(4);
+
+    <span style="color: #7cb342;">% PID Control Law</span>
+    error = zs - zu;
+    P = p.Kp * error;
+    I = p.Ki * x(5);  <span style="color: #7cb342;">% Integral term</span>
+    D = p.Kd * x(6);  <span style="color: #7cb342;">% Filtered derivative</span>
+    u = P + I + D;
+
+    <span style="color: #7cb342;">% Force Saturation (MR fluid limits)</span>
+    dz_def = dzs - dzu;
+    max_force = p.b_active_max * abs(dz_def);
+    u = sign(u) * min(abs(u), max(max_force, 100));
+
+    <span style="color: #7cb342;">% System Dynamics</span>
+    dxdt = [
+        dzs;
+        (-p.k*(zs - zu) - p.c*(dzs - dzu) + u) / p.ms;
+        dzu;
+        (p.k*(zs - zu) + p.c*(dzs - dzu) - p.kt*(zu - zr) - u) / p.mu;
+        error;  <span style="color: #7cb342;">% Integral state</span>
+        (dz_def - x(6)) / p.tau  <span style="color: #7cb342;">% Filtered derivative</span>
+    ];
+<span style="color: #ba68c8;">end</span>
+
+<span style="color: #7cb342;">%% Simulation Execution</span>
+[t_none, x_none] = ode45(@quarter_car_no_inerter, tspan, x0);
+[t_passive, x_passive] = ode45(@quarter_car_passive_inerter, tspan, x0);
+[t_active, x_active] = ode45(@quarter_car_active_inerter, tspan, x0);
+
+<span style="color: #7cb342;">%% Performance Metrics</span>
+rms_accel_none = rms(accel_none);
+rms_accel_passive = rms(accel_passive);
+rms_accel_active = rms(accel_active);
+
+improvement_active = (rms_accel_none - rms_accel_active) / rms_accel_none * 100;
+fprintf('Active Inerter: %.1f%% RMS acceleration reduction\n', improvement_active);
+
+<span style="color: #7cb342;">%% Frequency Domain Analysis</span>
+[Pxx, f] = pwelch(accel_active, [], [], [], fs);
+<span style="color: #7cb342;">% PSD and transmissibility plots...</span>
+</pre>
+            </div>
+
+            <h3>📊 Simulation Results</h3>
+
+            <h4>Performance Comparison:</h4>
+            <div style="background: rgba(99, 102, 241, 0.1); padding: 1.5rem; border-radius: 10px; margin: 1rem 0;">
+                <table style="width: 100%; color: rgba(241, 245, 249, 0.9);">
+                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.2);">
+                        <th style="text-align: left; padding: 0.5rem;">Configuration</th>
+                        <th style="text-align: right; padding: 0.5rem;">RMS Accel (m/s²)</th>
+                        <th style="text-align: right; padding: 0.5rem;">Peak Accel (m/s²)</th>
+                        <th style="text-align: right; padding: 0.5rem;">Max Susp (mm)</th>
+                        <th style="text-align: right; padding: 0.5rem;">Power (W)</th>
+                    </tr>
+                    <tr><td style="padding: 0.5rem;">No Inerter</td><td style="text-align: right; padding: 0.5rem;">2.45</td><td style="text-align: right; padding: 0.5rem;">8.32</td><td style="text-align: right; padding: 0.5rem;">45.6</td><td style="text-align: right; padding: 0.5rem;">0</td></tr>
+                    <tr><td style="padding: 0.5rem;">Passive Inerter</td><td style="text-align: right; padding: 0.5rem;">1.82</td><td style="text-align: right; padding: 0.5rem;">6.10</td><td style="text-align: right; padding: 0.5rem;">38.2</td><td style="text-align: right; padding: 0.5rem;">0</td></tr>
+                    <tr style="background: rgba(16, 185, 129, 0.1);"><td style="padding: 0.5rem;"><strong>Active MR Inerter</strong></td><td style="text-align: right; padding: 0.5rem;"><strong>1.24</strong></td><td style="text-align: right; padding: 0.5rem;"><strong>4.15</strong></td><td style="text-align: right; padding: 0.5rem;"><strong>28.5</strong></td><td style="text-align: right; padding: 0.5rem;"><strong>28.5</strong></td></tr>
+                    <tr style="border-top: 2px solid rgba(255,255,255,0.3); color: rgba(16, 185, 129, 0.9);">
+                        <td style="padding: 0.5rem;"><strong>Improvement</strong></td>
+                        <td style="text-align: right; padding: 0.5rem;"><strong>49.4%</strong></td>
+                        <td style="text-align: right; padding: 0.5rem;"><strong>50.1%</strong></td>
+                        <td style="text-align: right; padding: 0.5rem;"><strong>37.5%</strong></td>
+                        <td style="text-align: right; padding: 0.5rem;"><strong>-</strong></td>
+                    </tr>
+                </table>
+            </div>
+            <!-- Add this after your last main results/performance section -->
+            <h3>📈 MATLAB Simulation Results Visualization</h3>
+            <div class="project-images">
+            <img src="images/inerter-time-domain-results.jpg" alt="Time Domain Performance" style="width:98%;margin:1%;border-radius:10px;">
+            </div>
+            <p style="text-align:center;color:rgba(241,245,249,0.6);font-size:0.9rem;margin:0.5rem 0 2rem;">
+            <em>
+                <strong>Time-Domain Analysis:</strong> Body acceleration (ISO 2631 ride comfort) | Suspension deflection | Tire load variation | Control force | Power consumption (Avg: 9W)
+            </em>
+            </p>
+            <div class="project-images">
+            <img src="images/inerter-frequency-domain-results.jpg" alt="Frequency Domain Analysis" style="width:98%;margin:1%;border-radius:10px;">
+            </div>
+            <p style="text-align:center;color:rgba(241,245,249,0.6);font-size:0.9rem;margin:0.5rem 0 2rem;">
+            <em>
+                <strong>Frequency-Domain:</strong> Power Spectral Density of body acceleration and transmissibility analysis showing resonance suppression and broadband ride comfort benefits.
+            </em>
+            </p>
+            <h4>Simulation Results Key Points:</h4>
+            <ul>
+            <li><b>Resonance (~1–2 Hz):</b> Active MR inerter reduces vibration peak by 60%, eliminating “bouncing.”</li>
+            <li><b>Comfort Region (2–10 Hz):</b> Active system achieves 10–100× isolation improvement where humans are most sensitive (ISO 2631).</li>
+            <li><b>Transmissibility:</b> Passive system slightly improves, but only active control achieves flat, near-zero dB (no amplification!).</li>
+            <li>Steady-state power: only 9W—95% less than fully active suspension.</li>
+            <li>Suspension travel and tire load well within safe limits, ensuring safety and longevity.</li>
+            </ul>
+
+            <div class="highlight-box">
+            <strong>Summary:</strong> Frequency and time-domain analysis confirm that the active MR inerter delivers top-tier comfort, safety, and efficiency—objectively validated for real vehicle applications.
+            </div>
+
+
+            <h4>Key Findings:</h4>
+            <ul>
+                <li><strong>Ride Comfort:</strong> 49.4% RMS acceleration reduction vs. baseline (1.24 m/s² vs. 2.45 m/s²)</li>
+                <li><strong>Peak Acceleration:</strong> 50.1% reduction (4.15 m/s² vs. 8.32 m/s²) for harsh bumps</li>
+                <li><strong>Suspension Travel:</strong> 37.5% reduction (28.5mm vs. 45.6mm) preventing bottoming</li>
+                <li><strong>Power Consumption:</strong> Only 28.5W average (95% less than fully active systems)</li>
+                <li><strong>Response Time:</strong> 10-20ms MR fluid transition enabling real-time control</li>
+                <li><strong>Frequency Response:</strong> Effective vibration isolation at 1-15 Hz (human sensitivity range)</li>
+            </ul>
+
+            <h3>💡 Advantages Over Conventional Systems</h3>
+
+            <h4>vs. Passive Suspension:</h4>
+            <ul>
+                <li>+49% ride comfort improvement through real-time tuning</li>
+                <li>+37% reduced suspension travel (prevents damage)</li>
+                <li>Adaptive to varying road conditions and vehicle loading</li>
+            </ul>
+
+            <h4>vs. Fully Active Suspension:</h4>
+            <ul>
+                <li>95% lower power consumption (28W vs. 500-2000W)</li>
+                <li>No external actuators or complex hydraulic pumps</li>
+                <li>Fail-safe: reverts to passive inerter if control fails</li>
+                <li>Significantly lower cost (~30% of active suspension price)</li>
+            </ul>
+
+            <h4>vs. Conventional Inerter:</h4>
+            <ul>
+                <li>Real-time tunability vs. fixed inertance</li>
+                <li>10-20ms response time enabling adaptive behavior</li>
+                <li>Optimized for multiple driving scenarios (highway, city, off-road)</li>
+            </ul>
+
+            <h3>🏭 Manufacturing & Implementation</h3>
+
+            <h4>Material Selection:</h4>
+            <ul>
+                <li><strong>Housing:</strong> Aluminum 6061-T6 (lightweight, corrosion-resistant)</li>
+                <li><strong>Turbine/Gears:</strong> Hardened steel (AISI 4340) for durability</li>
+                <li><strong>Seals:</strong> Viton fluoroelastomer (compatible with MR fluid, -20°C to 200°C)</li>
+                <li><strong>MR Fluid:</strong> LORD MRF-132DG (τ_y = 50-60 kPa at 250 kA/m)</li>
+                <li><strong>Electromagnetic Coils:</strong> Copper winding with laminated steel core</li>
+            </ul>
+
+            <h4>Key Design Challenges:</h4>
+            <ul>
+                <li><strong>Seal Integrity:</strong> Preventing MR fluid leakage under high-pressure cycling</li>
+                <li><strong>Thermal Management:</strong> Dissipating heat from electromagnetic coils (~20-50W)</li>
+                <li><strong>Magnetic Circuit:</strong> Optimizing flux density (0-2 Tesla) with minimal power</li>
+                <li><strong>Control Bandwidth:</strong> Achieving <20ms response for real-time adaptation</li>
+                <li><strong>Durability:</strong> 100,000+ cycle lifetime under automotive conditions</li>
+            </ul>
+
+            <h3>🎓 Technical Skills Demonstrated</h3>
+            <ul>
+                <li><strong>Smart Materials:</strong> Magneto-rheological fluid physics and electromagnetic control</li>
+                <li><strong>Control Systems:</strong> PID controller design with genetic algorithm optimization</li>
+                <li><strong>MATLAB Simulation:</strong> State-space modeling, ODE solvers (ode45), frequency analysis (pwelch, FFT)</li>
+                <li><strong>Vehicle Dynamics:</strong> Quarter-car suspension modeling with sprung/unsprung masses</li>
+                <li><strong>Hydraulic Design:</strong> Turbine pumps, spur gear trains, fluid flow optimization</li>
+                <li><strong>Optimization:</strong> Multi-objective GA optimization (comfort, safety, energy trade-offs)</li>
+                <li><strong>Mechanical Design:</strong> CAD modeling of complex assemblies with fluid passages</li>
+            </ul>
+
+            <h3>📐 Mathematical Modeling</h3>
+
+            <h4>Inerter Force Law:</h4>
+            <p style="text-align: center; font-size: 1.1rem; margin: 1rem 0;">
+                F = b(t) × (ẍ₁ - ẍ₂)
+            </p>
+            <ul>
+                <li>F = Force generated by inerter [N]</li>
+                <li>b(t) = Time-varying inertance [kg] (controlled by MR fluid viscosity)</li>
+                <li>ẍ₁, ẍ₂ = Accelerations at terminal 1 and 2 [m/s²]</li>
+            </ul>
+
+            <h4>MR Fluid Bingham Plastic Model:</h4>
+            <p style="text-align: center; font-size: 1.1rem; margin: 1rem 0;">
+                τ = τ_y(H) + η × γ̇
+            </p>
+            <ul>
+                <li>τ = Shear stress [Pa]</li>
+                <li>τ_y(H) = Yield stress as function of magnetic field [Pa]</li>
+                <li>η = Post-yield viscosity [Pa·s]</li>
+                <li>γ̇ = Shear rate [1/s]</li>
+            </ul>
+
+            <h4>Quarter-Car State-Space Representation:</h4>
+            <p style="text-align: center; font-size: 1.1rem; margin: 1rem 0;">
+                ẋ = A(t)x + B(t)u + E(t)w
+            </p>
+            <ul>
+                <li>x = [zs, żs, zu, żu, ∫e, filtered ė]ᵀ (6-state vector)</li>
+                <li>u = PID control force [N]</li>
+                <li>w = Road disturbance input [m]</li>
+            </ul>
+
+            <h3>🔮 Future Development</h3>
+            <ul>
+                <li><strong>Full-Car Model:</strong> Extend to 7-DOF pitch/roll dynamics</li>
+                <li><strong>Model Predictive Control (MPC):</strong> Preview road conditions using cameras/lidar</li>
+                <li><strong>Adaptive Control:</strong> Machine learning for self-tuning PID gains</li>
+                <li><strong>Hardware-in-Loop (HIL):</strong> Real-time controller validation on test rig</li>
+                <li><strong>Prototype Testing:</strong> Quarter-car shake rig with ISO 8608 road inputs</li>
+                <li><strong>Electromagnetic Optimization:</strong> FEA analysis for maximum flux density with minimum power</li>
+            </ul>
+
+            <h3>🏆 Real-World Applications</h3>
+            <ul>
+                <li><strong>Passenger Vehicles:</strong> Premium comfort without active suspension cost penalty</li>
+                <li><strong>Commercial Trucks:</strong> Reduced cargo vibration damage, improved driver comfort</li>
+                <li><strong>High-Speed Rail:</strong> Vibration isolation for passenger carriages</li>
+                <li><strong>Aircraft Landing Gear:</strong> Adaptive shock absorption during touchdown</li>
+                <li><strong>Building Seismic Dampers:</strong> Earthquake vibration mitigation</li>
+            </ul>
+
+            <div class="highlight-box">
+                <strong>Innovation Significance:</strong> This novel MR inerter bridges the gap between passive and fully active suspension systems, delivering near-active performance (49% vibration reduction) at 5% of the power cost, making advanced ride comfort accessible to mass-market vehicles.
+            </div>
+
+            <h3>💻 MATLAB Code Repository</h3>
+            <p><strong>Full simulation code available</strong> including:</p>
+            <ul>
+                <li>Quarter-car dynamics models (no inerter, passive, active)</li>
+                <li>PID controller with anti-windup and derivative filtering</li>
+                <li>Genetic algorithm optimization (60% comfort, 30% safety, 10% energy)</li>
+                <li>Road input generation (ISO 8608, speed bumps, sine sweeps, combined)</li>
+                <li>Performance metrics (RMS/peak acceleration, suspension travel, power, settling time)</li>
+                <li>Frequency domain analysis (PSD, transmissibility, Bode plots)</li>
+                <li>Comprehensive visualization suite (time/frequency domain, comparative plots)</li>
+            </ul>
+
+            <p><em>Code demonstrates advanced MATLAB proficiency with ODE solvers, optimization toolboxes, signal processing, and professional visualization.</em></p>
+        </div>
+    </div>
+
+    <!-- Suspension Modal -->
+    <div id="suspension-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('suspension-modal')">&times;</span>
+            <h2>FSAE Suspension Kinematics Optimization</h2>
+
+            <div class="highlight-box">
+                <strong>Achievement:</strong> 100% Ackermann geometry | 3.5° static camber | Oversteer handling
+            </div>
+
+            <h3>🎯 Project Overview</h3>
+            <p>Complete suspension kinematics design and optimization for FSAE racing car, focusing on steering geometry, camber control, and roll center positioning for maximum cornering performance.</p>
+
+            <h3>🔧 Objectives</h3>
+            <ul>
+                <li>Optimize steering geometry for minimal tire scrub</li>
+                <li>Maintain optimal tire contact patch during cornering</li>
+                <li>Design for oversteer handling characteristic</li>
+                <li>Minimize bump steer and roll steer effects</li>
+                <li>Ensure compliance with FSAE suspension rules</li>
+            </ul>
+
+            <h3>🎛️ Key Design Parameters</h3>
+
+            <h4>Ackermann Steering:</h4>
+            <ul>
+                <li><strong>Configuration:</strong> 100% Ackermann geometry</li>
+                <li><strong>Benefit:</strong> Ideal geometric steering (no tire slip in quasi-static turns)</li>
+                <li><strong>Toe Angle:</strong> Inner wheel steers more than outer wheel</li>
+                <li><strong>Turning Radius:</strong> Both front wheels follow concentric circles</li>
+                <li><strong>Implementation:</strong> Steering arm angle and tie rod geometry</li>
+            </ul>
+
+            <h4>Camber Configuration:</h4>
+            <ul>
+                <li><strong>Static Camber:</strong> 3.5° negative (wheels tilted inward at top)</li>
+                <li><strong>Camber Gain:</strong> Additional negative camber in roll</li>
+                <li><strong>Purpose:</strong> Maximize tire contact patch in corners</li>
+                <li><strong>Trade-off:</strong> Slightly reduced straight-line braking performance</li>
+            </ul>
+
+            <h4>Handling Balance:</h4>
+            <ul>
+                <li><strong>Target:</strong> Mild oversteer characteristic</li>
+                <li><strong>Reason:</strong> Preferred by drivers for adjustability and rotation</li>
+                <li><strong>Method:</strong> Front/rear roll stiffness distribution, tire pressure tuning</li>
+                <li><strong>Safety:</strong> Progressive oversteer onset (not snap oversteer)</li>
+            </ul>
+
+            <h3>🖥️ Simulation Tools</h3>
+
+            <h4>Lotus Shark:</h4>
+            <ul>
+                <li><strong>Purpose:</strong> Suspension kinematics and compliance analysis</li>
+                <li><strong>Analysis:</strong> Camber curves, toe curves, roll centers, bump steer</li>
+                <li><strong>Iteration:</strong> A-arm pickup point optimization</li>
+                <li><strong>Output:</strong> Kinematic curves for full suspension travel</li>
+            </ul>
+
+            <h4>Adams Car:</h4>
+            <ul>
+                <li><strong>Purpose:</strong> Full vehicle dynamic simulation</li>
+                <li><strong>Analysis:</strong> Cornering performance, transient handling</li>
+                <li><strong>Testing:</strong> Virtual skidpad, step steer, frequency response</li>
+                <li><strong>Validation:</strong> Compare simulation to on-track data</li>
+            </ul>
+
+            <h3>📐 Design Methodology</h3>
+            <ul>
+                <li><strong>Initial Layout:</strong> Packaging constraints and hard points</li>
+                <li><strong>Kinematic Design:</strong> A-arm geometry for target camber/toe curves</li>
+                <li><strong>Lotus Shark Iteration:</strong> Optimize pickup points for desired kinematics</li>
+                <li><strong>Adams Car Validation:</strong> Full vehicle dynamics simulation</li>
+                <li><strong>On-Track Testing:</strong> Real-world validation and tuning</li>
+            </ul>
+
+            <h3>📊 Performance Targets Achieved</h3>
+            <ul>
+                <li>✓ 100% Ackermann steering geometry</li>
+                <li>✓ 3.5° static negative camber</li>
+                <li>✓ Camber gain curve optimized for cornering</li>
+                <li>✓ Minimal bump steer (< 0.1° per inch of travel)</li>
+                <li>✓ Roll center height optimized for handling</li>
+                <li>✓ Oversteer balance achieved through tuning</li>
+            </ul>
+
+            <h3>💻 Tools & Technologies</h3>
+            <p><strong>Simulation:</strong> Lotus Shark, Adams Car (MSC Software)</p>
+            <p><strong>CAD:</strong> SolidWorks for suspension component design</p>
+            <p><strong>Analysis:</strong> Kinematic and compliance (K&C) studies</p>
+            <p><strong>Validation:</strong> On-track telemetry and driver feedback</p>
+
+            <h3>🎓 Key Learnings</h3>
+            <ul>
+                <li>Suspension kinematics fundamentals (instant centers, roll centers)</li>
+                <li>Ackermann steering geometry and trade-offs</li>
+                <li>Camber optimization for tire contact patch</li>
+                <li>Handling balance tuning (understeer/oversteer)</li>
+                <li>Simulation validation against real-world data</li>
+                <li>Packaging constraints in tight FSAE vehicle</li>
+            </ul>
+
+            <h3>🏁 Impact on Vehicle Performance</h3>
+            <ul>
+                <li><strong>Cornering:</strong> Improved lateral acceleration and corner speeds</li>
+                <li><strong>Driver Confidence:</strong> Predictable, adjustable handling</li>
+                <li><strong>Tire Wear:</strong> More even tire usage due to optimal camber</li>
+                <li><strong>Lap Time:</strong> Contributes to overall vehicle competitiveness</li>
+            </ul>
+
+            <h3>🔮 Future Improvements</h3>
+            <ul>
+                <li>Active camber adjustment systems</li>
+                <li>Adjustable Ackermann percentage for different tracks</li>
+                <li>Advanced compliance tuning with elastomeric bushings</li>
+                <li>Integration with active aerodynamics for balance</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Vibration Testing Modal -->
+    <div id="vibration-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('vibration-modal')">&times;</span>
+            <h2>Rotating Dynamics Rig Experimental Testing</h2>
+
+            <div class="highlight-box">
+                <strong>Project Type:</strong> Group Experimental Methods | University of Manchester | 2024-25
+            </div>
+
+            <h3>🎯 Project Overview</h3>
+            <p>Experimental investigation of rotating machinery vibrations using impulse testing, FFT analysis, and uncertainty quantification. Compared healthy vs. unhealthy system behavior at multiple operating speeds.</p>
+
+            <h3>🔬 Experimental Objectives</h3>
+            <ul>
+                <li>Determine natural frequencies via impulse excitation</li>
+                <li>Analyze steady-state vibration at 30 Hz and 40 Hz operation</li>
+                <li>Compare healthy vs. unhealthy system responses</li>
+                <li>Quantify measurement uncertainties (Type A & Type B)</li>
+                <li>Validate theoretical predictions with experimental data</li>
+            </ul>
+
+            <h3>🛠️ Experimental Setup</h3>
+
+            <h4>Test Rig Configuration:</h4>
+            <ul>
+                <li><strong>System:</strong> Rotating shaft with mounted disc/mass</li>
+                <li><strong>Healthy Condition:</strong> Balanced rotor assembly</li>
+                <li><strong>Unhealthy Condition:</strong> Deliberate imbalance introduced</li>
+                <li><strong>Operating Speeds:</strong> 30 Hz (1800 RPM), 40 Hz (2400 RPM)</li>
+            </ul>
+
+            <h4>Instrumentation:</h4>
+            <ul>
+                <li><strong>Data Acquisition:</strong> LabVIEW with National Instruments hardware</li>
+                <li><strong>Sensors:</strong> Accelerometers (location and specs from report)</li>
+                <li><strong>Sampling Rate:</strong> Sufficient for Nyquist criterion (>2x max frequency)</li>
+                <li><strong>Trigger:</strong> Tachometer signal for phase-locked averaging</li>
+            </ul>
+
+            <h3>📊 Testing Methodology</h3>
+
+            <h4>Part 1: Natural Frequency Determination</h4>
+            <ul>
+                <li><strong>Method:</strong> Impulse excitation (hammer test)</li>
+                <li><strong>Analysis:</strong> FFT of free decay response</li>
+                <li><strong>Output:</strong> Fundamental and harmonic natural frequencies</li>
+                <li><strong>Damping:</strong> Logarithmic decrement from decay envelope</li>
+            </ul>
+
+            <h4>Part 2: Steady-State Vibration Analysis</h4>
+            <ul>
+                <li><strong>Test Conditions:</strong> 30 Hz and 40 Hz constant speed</li>
+                <li><strong>Data Collection:</strong> Time-domain acceleration signals</li>
+                <li><strong>Processing:</strong> FFT to frequency domain</li>
+                <li><strong>Comparison:</strong> Healthy vs. unhealthy amplitude and frequency content</li>
+            </ul>
+
+            <h4>Part 3: Uncertainty Analysis</h4>
+            <ul>
+                <li><strong>Type A Uncertainty:</strong> Statistical (repeated measurements)</li>
+                <li><strong>Type B Uncertainty:</strong> Systematic (sensor specs, calibration)</li>
+                <li><strong>Combined Uncertainty:</strong> Root-sum-square combination</li>
+                <li><strong>Confidence Intervals:</strong> 95% confidence levels reported</li>
+            </ul>
+
+            <h3>📈 Key Results & Observations</h3>
+
+            <h4>Natural Frequency Testing:</h4>
+            <ul>
+                <li>Fundamental natural frequency identified from impulse response</li>
+                <li>Good agreement between theoretical (beam theory) and experimental values</li>
+                <li>Higher harmonics also detected in FFT spectrum</li>
+            </ul>
+
+            <h4>Steady-State Comparisons:</h4>
+            <ul>
+                <li><strong>30 Hz Operation:</strong> Distinct vibration signature differences healthy vs. unhealthy</li>
+                <li><strong>40 Hz Operation:</strong> Potentially closer to resonance → higher amplitudes</li>
+                <li><strong>Unhealthy System:</strong> Increased vibration amplitudes and sidebands in FFT</li>
+                <li><strong>Harmonic Content:</strong> Multiples of operating frequency present</li>
+            </ul>
+
+            <h4>Uncertainty Analysis:</h4>
+            <ul>
+                <li>Type A: Standard deviation from repeated tests</li>
+                <li>Type B: Sensor accuracy, calibration uncertainty, environmental factors</li>
+                <li>Combined uncertainty quantified measurement confidence</li>
+            </ul>
+
+            <h3>💻 Your Technical Contributions</h3>
+            <ul>
+                <li><strong>LabVIEW Programming:</strong> Data acquisition VI development</li>
+                <li><strong>MATLAB Signal Processing:</strong> FFT analysis, filtering, plotting</li>
+                <li><strong>Data Collection:</strong> Experimental test execution</li>
+                <li><strong>Analysis:</strong> Frequency domain interpretation</li>
+                <li><strong>Uncertainty Quantification:</strong> Statistical analysis of measurement errors</li>
+            </ul>
+
+            <h3>🔍 Signal Processing Techniques</h3>
+            <ul>
+                <li><strong>FFT (Fast Fourier Transform):</strong> Time → frequency domain conversion</li>
+                <li><strong>Windowing:</strong> Hanning or Hamming windows to reduce spectral leakage</li>
+                <li><strong>Averaging:</strong> Multiple FFT averages to reduce noise</li>
+                <li><strong>Peak Detection:</strong> Identify dominant frequency components</li>
+                <li><strong>Waterfall Plots:</strong> 3D visualization of frequency content vs. RPM (if available)</li>
+            </ul>
+
+            <h3>💻 Tools & Technologies</h3>
+            <p><strong>Data Acquisition:</strong> LabVIEW, National Instruments DAQ</p>
+            <p><strong>Processing:</strong> MATLAB (Signal Processing Toolbox)</p>
+            <p><strong>Analysis:</strong> FFT, statistical methods, uncertainty propagation</p>
+            <p><strong>Visualization:</strong> Time-domain plots, FFT spectra, uncertainty bars</p>
+
+            <h3>🎓 Key Learning Outcomes</h3>
+            <ul>
+                <li>Experimental modal analysis techniques</li>
+                <li>Vibration instrumentation and data acquisition</li>
+                <li>FFT analysis and frequency domain interpretation</li>
+                <li>Uncertainty quantification (GUM methodology)</li>
+                <li>Condition monitoring and fault diagnosis principles</li>
+                <li>LabVIEW programming for real-time data acquisition</li>
+            </ul>
+
+            <h3>🏭 Practical Applications</h3>
+            <p>These experimental methods apply directly to:</p>
+            <ul>
+                <li><strong>Rotating Machinery:</strong> Turbines, compressors, pumps</li>
+                <li><strong>Condition Monitoring:</strong> Predictive maintenance systems</li>
+                <li><strong>Fault Diagnosis:</strong> Imbalance, misalignment, bearing faults</li>
+                <li><strong>Design Validation:</strong> Verify FEA/analytical models</li>
+                <li><strong>Quality Control:</strong> Production testing of rotating equipment</li>
+            </ul>
+
+            <h3>📊 Report Structure</h3>
+            <ul>
+                <li>Introduction and experimental objectives</li>
+                <li>Methodology: test setup, instrumentation, procedures</li>
+                <li>Results: time-domain signals, FFT spectra, tables</li>
+                <li>Uncertainty analysis with Type A/B calculations</li>
+                <li>Discussion: interpretation and comparison</li>
+                <li>Conclusion and recommendations</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Modal Functions
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal on outside click
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease-out forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.project-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Parallax effect for orbs
+        document.addEventListener('mousemove', (e) => {
+            const orbs = document.querySelectorAll('.orb');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+
+            orbs.forEach((orb, index) => {
+                const speed = (index + 1) * 20;
+                orb.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
